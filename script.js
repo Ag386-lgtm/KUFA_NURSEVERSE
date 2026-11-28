@@ -79,7 +79,6 @@ function showAbout() {
 
 // فتح الفرع
 let currentBranch = null;
-let currentVideoAction = null; 
 
 function openBranch(id) {
   currentBranch = BRANCHES.find(b => b.id === id);
@@ -135,14 +134,10 @@ function openCritical() {
 }
 
 // الفيديو
-let activeVideoType = null;
-
 function openVideo(url, type) {
-  activeVideoType = type;
   document.getElementById('videoFrame').src = url + '?autoplay=1';
   document.getElementById('videoModal').classList.add('show');
   
-  // إظهار وإخفاء أزرار التنقل
   document.getElementById('vBtnIntro').style.display = type === 'intro' ? 'none' : 'inline-flex';
   document.getElementById('vBtnPractical').style.display = type === 'practical' ? 'none' : 'inline-flex';
   document.getElementById('vBtnActivity').style.display = 'inline-flex';
@@ -161,15 +156,26 @@ function navFromVideo(destination) {
 }
 
 // ==========================================
-// منطق اللعبة
+// منطق اللعبة والتصحيح
 // ==========================================
-let gameState = { branchId: null, isCritical: false, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, selections: {} };
+let gameState = { 
+  branchId: null, 
+  isCritical: false, 
+  matchScore: 0, 
+  matchTotal: 0, 
+  mcqScore: 0, 
+  mcqTotal: 0, 
+  tfScore: 0, 
+  tfTotal: 0, 
+  userAnswers: {} 
+};
+
 let matchSelectedImg = null;
 let matchSelectedName = null;
-let matchProgress = 0;
+let matchPairs = []; // لحفظ الأزواج الصحيحة
 
 function startGame(branchId, isCritical) {
-  gameState = { branchId, isCritical, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, selections: {} };
+  gameState = { branchId, isCritical, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, userAnswers: {} };
   const branch = BRANCHES.find(b => b.id === branchId);
   const data = isCritical ? branch.critical : branch;
 
@@ -205,8 +211,9 @@ function buildMatching(pairs) {
   const nameCol = document.getElementById('namesCol');
   imgCol.innerHTML = ''; nameCol.innerHTML = '';
   matchSelectedImg = null; matchSelectedName = null;
+  matchPairs = pairs; // حفظ الأزواج الأصلية
   gameState.matchTotal = pairs.length;
-  matchProgress = 0;
+  gameState.matchScore = 0; // تصفير النتيجة
 
   // بعثرة الصور
   shuffle(pairs).forEach((p, i) => {
@@ -244,21 +251,20 @@ function selectMatch(el, type) {
   if (matchSelectedImg && matchSelectedName) {
     const a = matchSelectedImg, b = matchSelectedName;
     
-    // تثبيت التوصيل
     a.classList.remove('selected'); b.classList.remove('selected');
     a.classList.add('matched'); b.classList.add('matched');
     
     if(a.dataset.name === b.dataset.name) {
       gameState.matchScore++; 
+    } else {
+      a.dataset.wrong = "true";
+      b.dataset.wrong = "true";
     }
-    gameState.matchTotal++;
-    matchProgress++;
     
     matchSelectedImg = null; matchSelectedName = null;
     
-    // إظهار زر الانتقال إذا انتهى الجميع
     const totalItems = document.querySelectorAll('#imagesCol .match-item').length;
-    if (matchProgress === totalItems) {
+    if (document.querySelectorAll('#imagesCol .match-item.matched').length === totalItems) {
       document.getElementById('nextStageBtn').classList.remove('hidden');
     }
   }
@@ -283,11 +289,12 @@ function buildMCQ(mcqs) {
     m.options.forEach((o, oi) => {
       const opt = document.createElement('div');
       opt.className = 'mcq-opt';
+      opt.dataset.optIndex = oi; // حفظ رقم الخيار
       opt.textContent = `${String.fromCharCode(65 + oi)}) ${o}`;
       opt.onclick = () => {
         card.querySelectorAll('.mcq-opt').forEach(x => x.classList.remove('selected'));
         opt.classList.add('selected');
-        gameState.selections[qi] = oi;
+        gameState.userAnswers['mcq_' + qi] = oi; // حفظ الإجابة
       };
       card.appendChild(opt);
     });
@@ -319,14 +326,14 @@ function buildTF(tfs) {
       btn.onclick = () => {
         card.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        gameState.selections['tf' + qi] = btn.dataset.val === 'true';
+        gameState.userAnswers['tf_' + qi] = btn.dataset.val === 'true'; // حفظ الإجابة
       };
     });
     container.appendChild(card);
   });
 }
 
-// التصحيح النهائي
+// التصحيح النهائي الشامل
 function submitFinalGame() {
   const branch = BRANCHES.find(b => b.id === gameState.branchId);
   const data = gameState.isCritical ? branch.critical : branch;
@@ -336,12 +343,14 @@ function submitFinalGame() {
   document.querySelectorAll('.mcq-card').forEach((card, qi) => {
     const correct = data.mcq[qi].correct;
     const opts = card.querySelectorAll('.mcq-opt');
+    const userAns = gameState.userAnswers['mcq_' + qi];
+    
     opts.forEach((o, oi) => {
       o.style.pointerEvents = 'none';
       if (oi === correct) o.classList.add('correct');
-      if (oi === gameState.selections[qi] && oi !== correct) o.classList.add('wrong');
+      if (oi === userAns && oi !== correct) o.classList.add('wrong');
     });
-    if (gameState.selections[qi] === correct) mcqScore++;
+    if (userAns === correct) mcqScore++;
   });
   gameState.mcqScore = mcqScore;
 
@@ -350,20 +359,21 @@ function submitFinalGame() {
   document.querySelectorAll('.tf-card').forEach((card, qi) => {
     const correct = data.tf[qi].correct;
     const btns = card.querySelectorAll('.tf-btn');
+    const userAns = gameState.userAnswers['tf_' + qi];
+    
     btns.forEach(b => {
       b.style.pointerEvents = 'none';
       const val = b.dataset.val === 'true';
       if (val === correct) b.classList.add('correct');
-      if (gameState.selections['tf' + qi] === val && val !== correct) b.classList.add('wrong');
+      if (userAns === val && val !== correct) b.classList.add('wrong');
     });
-    if (gameState.selections['tf' + qi] === correct) tfScore++;
+    if (userAns === correct) tfScore++;
   });
   gameState.tfScore = tfScore;
 
-  // 3. تصحيح المطابقة (نظرة سريعة)
+  // 3. تلوين المطابقة
   document.querySelectorAll('#imagesCol .match-item, #namesCol .match-item').forEach(el => {
-    if(el.dataset.isWrong === "true") {
-      el.classList.add('wrong');
+    if(el.dataset.wrong === "true") {
       el.style.borderColor = '#ef4444';
       el.style.background = 'rgba(239,68,68,0.1)';
     } else if (el.classList.contains('matched')) {
@@ -383,7 +393,9 @@ function submitFinalGame() {
 
 let lastResult = null;
 function showResults() {
+  // حساب النسبة المئوية النهائية
   const pct = Math.round((gameState.matchScore / gameState.matchTotal) * 30 + (gameState.mcqScore / gameState.mcqTotal) * 40 + (gameState.tfScore / gameState.tfTotal) * 30);
+  
   document.getElementById('scoreCircle').style.setProperty('--score', pct);
   document.getElementById('finalScore').textContent = pct;
   
@@ -426,4 +438,4 @@ function downloadCert() {
   link.download = `شهادة-${lastResult.title}.png`;
   link.href = canvas.toDataURL();
   link.click();
-}
+    }

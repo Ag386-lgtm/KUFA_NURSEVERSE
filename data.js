@@ -1,25 +1,24 @@
-// =====================================================
-// بيانات فروع كلية التمريض — جامعة الكوفة
-// =====================================================
-
 const BRANCHES = [
   {
-    id:"fundamentals",
-    num:"01",
-    title:"فرع أساسيات التمريض",
-    desc:"الفرع الذي يبني القاعدة العلمية والعملية لكل ممرض.",
-    img:"assets/branches/fundamentals.png",
-    introVideo:"https://www.youtube.com/embed/8DldaQAYVZg",
-    practicalVideo:"https://www.youtube.com/embed/K4NMXb2ghL4",
-    matchImages:[
-      {img:"assets/match/fundamentals/stethoscope.png", name:"Stethoscope"},
-      {img:"assets/match/fundamentals/syringe.png", name:"Syringe"},
-      {img:"assets/match/fundamentals/sphygmomanometer.png", name:"Sphygmomanometer"},
-      {img:"assets/match/fundamentals/thermometer.png", name:"Thermometer"},
-      {img:"assets/match/fundamentals/gloves.png", name:"Gloves"},
-      {img:"assets/match/fundamentals/mask.png", name:"Mask"}
+    id: "fundamentals",
+    num: "01",
+    title: "فرع أساسيات التمريض",
+    desc: "الفرع الذي يبني القاعدة العلمية والعملية لكل ممرض.",
+    img: "file_00000000c29c8210838daea21526d6f3.png", // صورة الفرع
+    introVideo: "https://www.youtube.com/embed/8DldaQAYVZg",
+    practicalVideo: "https://www.youtube.com/embed/K4NMXb2ghL4",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_00000000be0481f4a1c9de88770604ff.png", name:"Stethoscope"},
+      {img:"file_00000000cb0482108bfaa40cc5dc106c.png", name:"Syringe"},
+      {img:"file_0000000065b88210a4b9de4c4986ba29.png", name:"Sphygmomanometer"},
+      {img:"file_000000006434821096e1647c64c18e15.png", name:"Thermometer"},
+      {img:"file_000000004e2481f48262d541b716ef59.png", name:"Gloves"},
+      {img:"file_00000000d88c82108c27ec42b19a5f1a.png", name:"Mask"}
     ],
-    mcq:[
+    mcq: [
       {q:"الأداة المستخدمة لقياس ضغط الدم تسمى؟", options:["السماعة الطبية","جهاز ضغط الدم","ميزان الحرارة","الحقنة"], correct:1},
       {q:"الجهاز المستخدم لسماع أصوات القلب والرئتين؟", options:["السماعة الطبية","جهاز البخار","القسطرة","جهاز المراقبة"], correct:0},
       {q:"عند قياس الحرارة عن طريق الفم، متى يُمنع القياس؟", options:["بعد شرب سوائل ساخنة أو باردة مباشرة","بعد النوم","بعد الاستحمام فقط","لا يُمنع أبداً"], correct:0},
@@ -31,7 +30,7 @@ const BRANCHES = [
       {q:"قبل إعطاء الدواء، أول خطوة هي؟", options:["التحقق من هوية المريض والوصفة","تحضير الإبرة","إعطاء الدواء بسرعة","سؤال المريض عن اسمه فقط"], correct:0},
       {q:"التعقيم يعني؟", options:["قتل كل الكائنات المجهرية","تقليل عدد البكتيريا فقط","غسل الأدوات بالماء","تجفيف الأدوات"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"النبض عند الأطفال أسرع من البالغين", correct:true},
       {q:"الترمومتر الزئبقي يُستخدم حالياً بكثرة", correct:false},
       {q:"الكمامة تحمي من رذاذ المريض", correct:true},
@@ -45,21 +44,24 @@ const BRANCHES = [
     ]
   },
   {
-    id:"adults",
-    num:"02",
-    title:"فرع تمريض البالغين",
-    desc:"رعاية شاملة للبالغين في مختلف الحالات الصحية.",
-    img:"assets/branches/adults.png",
-    introVideo:"https://www.youtube.com/embed/y5YtqfYxO_4",
-    practicalVideo:"https://www.youtube.com/embed/8fqve3u4UUw",
-    matchImages:[
-      {img:"assets/match/adults/oxygen-mask.png", name:"Oxygen mask"},
-      {img:"assets/match/adults/urinary-catheter.png", name:"Urinary catheter"},
-      {img:"assets/match/adults/ecg-monitor.png", name:"ECG monitor"},
-      {img:"assets/match/adults/iv-drip.png", name:"IV drip"},
-      {img:"assets/match/adults/chest-tube.png", name:"Chest tube"}
+    id: "adults",
+    num: "02",
+    title: "فرع تمريض البالغين",
+    desc: "رعاية شاملة للبالغين في مختلف الحالات الصحية.",
+    img: "file_000000006d248210ac1c45dfd0e05fa5.png",
+    introVideo: "https://www.youtube.com/embed/y5YtqfYxO_4",
+    practicalVideo: "https://www.youtube.com/embed/8fqve3u4UUw",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_00000000264081f494a07cb5a0346ac2.png", name:"Oxygen mask"},
+      {img:"file_00000000d29c81f49e2897744cd017d6.png", name:"Urinary catheter"},
+      {img:"file_00000000b0008210a1bc83bcab4a4c62.png", name:"ECG monitor"},
+      {img:"file_000000000f9081f4bfc4466ec355f79e.png", name:"IV drip"},
+      {img:"file_0000000050b882109939bec00424d25a.png", name:"Chest tube"}
     ],
-    mcq:[
+    mcq: [
       {q:"المريض المصاب بضيق النفس نوضعه بوضعية؟", options:["فاولر (شبه الجلوس)","مستلقٍ تماماً","على البطن","مقلوب"], correct:0},
       {q:"مريض السكري إذا انخفض السكر عنده، ما أول علامة؟", options:["تعرق ورجفة","نعاس شديد","ارتفاع الحرارة","لا شيء"], correct:0},
       {q:"مريض قصور القلب نراقب بشكل يومي؟", options:["الوزن والسوائل","لون الشعر","الطول","عدد الأسنان"], correct:0},
@@ -71,7 +73,7 @@ const BRANCHES = [
       {q:"مريض عنده قصور قلب، نقلل من؟", options:["الملح","الماء فقط","الخضار","الفواكه"], correct:0},
       {q:"مريض الربو يحتاج جهاز؟", options:["البخار (Nebulizer)","القسطرة","المغذي","جهاز الضغط"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"مريض السكري يحتاج فحص القدمين بانتظام", correct:true},
       {q:"الجلطة القلبية تحدث فقط للكبار بالعمر", correct:false},
       {q:"التدخين يزيد خطر أمراض القلب", correct:true},
@@ -83,35 +85,17 @@ const BRANCHES = [
       {q:"مريض الفشل الكلوي يحتاج مراقبة السوائل", correct:true},
       {q:"الأنيميا تسبب تعباً وضيق نفس", correct:true}
     ],
-    critical:{ // وحدة إضافية — قسم الحالات الحرجة
-      title:"قسم الحالات الحرجة",
-      subtitle:"Critical Care Nursing",
-      text:`في عالمٍ لا يحتمل التأخير، حيث تكون كل ثانية ذات أهمية، وكل قرار يحمل مسؤولية كبيرة، يأتي فرع الحالات الحرجة ليكون أحد أهم المجالات المتقدمة في علوم التمريض.
-
-يختص هذا الفرع برعاية المرضى الذين يعانون من حالات صحية خطيرة وغير مستقرة، ويحتاجون إلى مراقبة مستمرة وتدخلات تمريضية دقيقة ورعاية متخصصة داخل وحدات العناية المركزة.
-
-يتعرف الطالب في هذا المجال على كيفية التعامل مع الحالات الحرجة، ومراقبة العلامات الحيوية، وتقييم الحالة الصحية للمريض، وفهم أجهزة المراقبة والتنفس الاصطناعي، والتعامل مع التغيرات المفاجئة في الحالة الصحية بالتعاون مع الفريق الطبي.
-
-ماذا ستكتشف في هذا الفرع؟
-• العناية المركزة (ICU).
-• مراقبة العلامات الحيوية وتفسيرها.
-• رعاية المرضى ذوي الحالات غير المستقرة.
-• أجهزة التنفس الاصطناعي ومراقبة القلب.
-• التمريض في حالات الطوارئ.
-• الإنعاش القلبي الرئوي ومبادئ دعم الحياة.
-• اتخاذ القرارات التمريضية السريعة والآمنة.
-
-رسالتنا:
-ليس التمريض في الحالات الحرجة مجرد مهارة طبية، بل هو علم ودقة ومسؤولية واستعداد دائم.
-هنا تتحدى المعرفة أصعب الحالات، وهنا تتحول المهارة إلى أمل، والعلم إلى رعاية تنقذ الحياة.`,
-      matchImages:[
-        {img:"assets/match/critical/defibrillator.png", name:"Defibrillator"},
-        {img:"assets/match/critical/airway.png", name:"Airway"},
-        {img:"assets/match/critical/oxygen.png", name:"Oxygen"},
-        {img:"assets/match/critical/syringe.png", name:"Syringe"},
-        {img:"assets/match/critical/monitor.png", name:"Monitor"}
+    critical: {
+      title: "فرع الحالات الحرجة – Critical Care Nursing",
+      text: `في عالمٍ لا يحتمل التأخير، حيث تكون كل ثانية ذات أهمية، وكل قرار يحمل مسؤولية كبيرة، يأتي فرع الحالات الحرجة ليكون أحد أهم المجالات المتقدمة في علوم التمريض.\n\nيختص هذا الفرع برعاية المرضى الذين يعانون من حالات صحية خطيرة وغير مستقرة، ويحتاجون إلى مراقبة مستمرة وتدخلات تمريضية دقيقة ورعاية متخصصة داخل وحدات العناية المركزة.\n\nيتعرف الطالب في هذا المجال على كيفية التعامل مع الحالات الحرجة، ومراقبة العلامات الحيوية، وتقييم الحالة الصحية للمريض، وفهم أجهزة المراقبة والتنفس الاصطناعي، والتعامل مع التغيرات المفاجئة في الحالة الصحية بالتعاون مع الفريق الطبي.\n\nماذا ستكتشف في هذا الفرع؟\n- العناية المركزة (ICU).\n- مراقبة العلامات الحيوية وتفسيرها.\n- رعاية المرضى ذوي الحالات غير المستقرة.\n- أجهزة التنفس الاصطناعي ومراقبة القلب.\n- التمريض في حالات الطوارئ.\n- الإنعاش القلبي الرئوي ومبادئ دعم الحياة.\n- اتخاذ القرارات التمريضية السريعة والآمنة.\n\nرسالتنا\nليس التمريض في الحالات الحرجة مجرد مهارة طبية، بل هو علم ودقة ومسؤولية واستعداد دائم.\nهنا تتحدى المعرفة أصعب الحالات، وهنا تتحول المهارة إلى أمل، والعلم إلى رعاية تنقذ الحياة.`,
+      match: [
+        {img:"file_00000000e1388210bb7bba96b8bcce21.png", name:"Defibrillator"},
+        {img:"file_00000000ab28821081926608a2e157bd.png", name:"Airway"},
+        {img:"file_00000000a44c82108a5f20513181a3ad.png", name:"Oxygen"},
+        {img:"file_000000000df08210bede4a15b65696aa.png", name:"Syringe"},
+        {img:"file_000000002b588210be5378a5b2692d0b.png", name:"Monitor"}
       ],
-      mcq:[
+      mcq: [
         {q:"أول خطوة عند رؤية شخص فاقد الوعي ولا يتنفس؟", options:["التأكد من الأمان ثم طلب المساعدة وبدء الإنعاش","إعطاؤه ماء","تركه وحده","الانتظار"], correct:0},
         {q:"عدد الضغطات الصدرية في الدقيقة للبالغ أثناء الإنعاش؟", options:["100–120 ضغطة","40–60 ضغطة","20–30 ضغطة","200 ضغطة"], correct:0},
         {q:"نسبة الضغطات إلى التنفس في الإنعاش للبالغ؟", options:["30 ضغطة : 2 تنفس","15 ضغطة : 2 تنفس","5 ضغطات : 1 تنفس","10 ضغطات : 5 تنفس"], correct:0},
@@ -123,7 +107,7 @@ const BRANCHES = [
         {q:"عند فقدان وعي شخص مع تنفس طبيعي، نضعه في؟", options:["وضعية الإفاقة الجانبية","على البطن","مقلوباً","واقفاً"], correct:0},
         {q:"إذا كان الشخص لا يتنفس، هل نعطيه ماء؟", options:["لا، نبدأ الإنعاش","نعم","نعم بكمية قليلة","ننتظر"], correct:0}
       ],
-      tf:[
+      tf: [
         {q:"الـ CPR يبدأ فوراً عند توقف القلب", correct:true},
         {q:"نعطي ماء لمريض فاقد الوعي", correct:false},
         {q:"الضغط المباشر يوقف النزيف", correct:true},
@@ -133,21 +117,24 @@ const BRANCHES = [
     }
   },
   {
-    id:"microbiology",
-    num:"03",
-    title:"فرع الأحياء المجهرية",
-    desc:"عالم الكائنات الدقيقة وأثرها في الصحة والمرض.",
-    img:"assets/branches/microbiology.png",
-    introVideo:"https://www.youtube.com/embed/kFLZlnhL7UA",
-    practicalVideo:"https://www.youtube.com/embed/kv62bEB582A",
-    matchImages:[
-      {img:"assets/match/microbiology/cocci.png", name:"بكتيريا كروية Cocci"},
-      {img:"assets/match/microbiology/bacilli.png", name:"عصوية Bacilli"},
-      {img:"assets/match/microbiology/spirilla.png", name:"بكتيريا حلزونية Spirilla"},
-      {img:"assets/match/microbiology/virus.png", name:"Virus"},
-      {img:"assets/match/microbiology/fungus.png", name:"Fungus"}
+    id: "microbiology",
+    num: "03",
+    title: "فرع الأحياء المجهرية",
+    desc: "عالم الكائنات الدقيقة وأثرها في الصحة والمرض.",
+    img: "file_000000000aa88210adf9d264e903ecfc.png",
+    introVideo: "https://www.youtube.com/embed/kFLZlnhL7UA",
+    practicalVideo: "https://www.youtube.com/embed/kv62bEB582A",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_00000000c3208210b08af52df19e636c.png", name:"بكتيريا كروية Cocci"},
+      {img:"file_0000000037b88210bba5db7e90a6ebb4.png", name:"عصوية Bacilli"},
+      {img:"file_0000000051e48210812070669c721303.png", name:"بكتيريا حلزونية Spirilla"},
+      {img:"file_00000000f1048210920fcc1afb3479e4.png", name:"Virus"},
+      {img:"file_000000007ee882109ebc7430db984d75.png", name:"Fungus"}
     ],
-    mcq:[
+    mcq: [
       {q:"البكتيريا الكروية تسمى؟", options:["Bacilli","Cocci","Spirilla","Vibrio"], correct:1},
       {q:"الملاريا تسببها؟", options:["بكتيريا Mycobacterium","طفيلي Plasmodium","فيروس Influenza","فطر Candida"], correct:1},
       {q:"السل تسببه؟", options:["بكتيريا Mycobacterium","بكتيريا Staph","فيروس HIV","طفيلي Plasmodium"], correct:0},
@@ -159,7 +146,7 @@ const BRANCHES = [
       {q:"البكتيريا العصوية تسمى؟", options:["Cocci","Bacilli","Spirilla","Vibrio"], correct:1},
       {q:"البكتيريا الحلزونية تسمى؟", options:["Cocci","Bacilli","Spirilla","Vibrio"], correct:2}
     ],
-    tf:[
+    tf: [
       {q:"المضاد الحيوي يعالج الفيروسات", correct:false},
       {q:"غسل اليدين يقلل العدوى", correct:true},
       {q:"البكتيريا كائن حي وحيد الخلية", correct:true},
@@ -168,21 +155,24 @@ const BRANCHES = [
     ]
   },
   {
-    id:"pediatrics",
-    num:"04",
-    title:"فرع تمريض الأطفال",
-    desc:"رعاية صحية متخصصة للأطفال وحديثي الولادة.",
-    img:"assets/branches/pediatrics.png",
-    introVideo:"https://www.youtube.com/embed/c3u8lpq5Eq0",
-    practicalVideo:"https://www.youtube.com/embed/UeKyw2ss_Rw",
-    matchImages:[
-      {img:"assets/match/pediatrics/incubator.png", name:"Incubator"},
-      {img:"assets/match/pediatrics/infant-scale.png", name:"Infant scale"},
-      {img:"assets/match/pediatrics/pacifier.png", name:"Pacifier"},
-      {img:"assets/match/pediatrics/vaccine.png", name:"Vaccine"},
-      {img:"assets/match/pediatrics/crib.png", name:"Crib"}
+    id: "pediatrics",
+    num: "04",
+    title: "فرع تمريض الأطفال",
+    desc: "رعاية صحية متخصصة للأطفال وحديثي الولادة.",
+    img: "file_00000000cb5882108a075bd6715ec3e0.png",
+    introVideo: "https://www.youtube.com/embed/c3u8lpq5Eq0",
+    practicalVideo: "https://www.youtube.com/embed/UeKyw2ss_Rw",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_00000000015881f4bde1e8820885686f.png", name:"Incubator"},
+      {img:"file_00000000ce9081f48f24fb7dc1d52119.png", name:"Infant scale"},
+      {img:"file_0000000032c88210b27f425e141745d4.png", name:"Pacifier"},
+      {img:"file_00000000aa6c81f4b0192bcc7df131a5.png", name:"Vaccine"},
+      {img:"file_0000000068688210adccaea25bbf2f2b.png", name:"Crib"}
     ],
-    mcq:[
+    mcq: [
       {q:"معدل نبض الطفل حديث الولادة؟", options:["120–160","60–80","40–60","180–200"], correct:0},
       {q:"عدد أسنان الطفل اللبنية؟", options:["20 سناً","32 سناً","10 أسنان","15 سناً"], correct:0},
       {q:"أفضل غذاء للرضيع في أول 6 أشهر؟", options:["حليب الأم","الحليب الصناعي","الماء","العصائر"], correct:0},
@@ -194,7 +184,7 @@ const BRANCHES = [
       {q:"طفل عنده تشنجات وحرارة عالية، أول إجراء؟", options:["خفض الحرارة وحماية الطفل","إعطاء ماء","تركه وحده","تغيير ملابسه فقط"], correct:0},
       {q:"طفل ابتلع جسماً غريباً ويسعل بشدة؟", options:["تشجيع السعال أو مناورة هايمليك","إعطاء ماء","تركه","النوم"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"الطفل يحتاج تطعيمات دورية", correct:true},
       {q:"الرضاعة الصناعية أفضل من الطبيعية دائماً", correct:false},
       {q:"الطفل الخديج يحتاج رعاية خاصة", correct:true},
@@ -208,22 +198,25 @@ const BRANCHES = [
     ]
   },
   {
-    id:"maternal",
-    num:"05",
-    title:"فرع تمريض الأم والوليد",
-    desc:"رعاية الأم الحامل والوليد في جميع المراحل.",
-    img:"assets/branches/maternal.png",
-    introVideo:"https://www.youtube.com/embed/JEG1u24Qtyw",
-    practicalVideo:"https://www.youtube.com/embed/-3dZKrVMy48",
-    matchImages:[
-      {img:"assets/match/maternal/ultrasound.png", name:"Ultrasound سونار"},
-      {img:"assets/match/maternal/contraceptive-pills.png", name:"Contraceptive pills"},
-      {img:"assets/match/maternal/speculum.png", name:"Speculum منظار رحم"},
-      {img:"assets/match/maternal/fetal-monitor.png", name:"Fetal monitor"},
-      {img:"assets/match/maternal/delivery-bed.png", name:"Delivery bed"},
-      {img:"assets/match/maternal/pregnancy-test.png", name:"Pregnancy test"}
+    id: "maternal",
+    num: "05",
+    title: "فرع تمريض الأم والوليد",
+    desc: "رعاية الأم الحامل والوليد في جميع المراحل.",
+    img: "file_0000000051f082108236ac6bf413bfb7.png",
+    introVideo: "https://www.youtube.com/embed/JEG1u24Qtyw",
+    practicalVideo: "https://www.youtube.com/embed/-3dZKrVMy48",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_00000000a7088210bf0aa084d0b2eb03.png", name:"Ultrasound سونار"},
+      {img:"file_000000004f0482108961d2d6239d42d5.png", name:"Contraceptive pills"},
+      {img:"file_00000000174c821097306099667268e4.png", name:"Speculum منظار رحم"},
+      {img:"file_00000000904c8210b26b854326805666.png", name:"Fetal monitor"},
+      {img:"file_0000000005f08210bbc8e2d835ed1fde.png", name:"Delivery bed"},
+      {img:"file_000000002a8c821095efb0f3e83d7c29.png", name:"Pregnancy test"}
     ],
-    mcq:[
+    mcq: [
       {q:"مدة الحمل الطبيعية؟", options:["40 أسبوعاً","20 أسبوعاً","60 أسبوعاً","30 أسبوعاً"], correct:0},
       {q:"أهم فيتامين يُعطى قبل وأثناء الحمل؟", options:["حمض الفوليك","فيتامين د","فيتامين ج","الحديد فقط"], correct:0},
       {q:"المعدل الطبيعي لنبض الجنين؟", options:["120–160","60–80","40–60","200–220"], correct:0},
@@ -235,7 +228,7 @@ const BRANCHES = [
       {q:"أفضل وضعية للرضاعة الطبيعية؟", options:["الجلوس مع دعم الظهر والطفل ملاصق","الوقوف","النوم على البطن","المشي"], correct:0},
       {q:"امرأة حامل بنزيف مهبلي وتشنجات، أول إجراء؟", options:["استلقاء وطلب مساعدة فورية","المشي","شرب ماء","النوم"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"الحمل خارج الرحم حالة خطرة", correct:true},
       {q:"الرضاعة الطبيعية تمنع الحمل دائماً", correct:false},
       {q:"فحص السونار يساعد في متابعة الحمل", correct:true},
@@ -249,22 +242,25 @@ const BRANCHES = [
     ]
   },
   {
-    id:"psychiatric",
-    num:"06",
-    title:"فرع التمريض النفسي",
-    desc:"الصحة النفسية جزء لا يتجزأ من الصحة العامة.",
-    img:"assets/branches/psychiatric.png",
-    introVideo:"https://www.youtube.com/embed/hoKOJDbIvmk",
-    practicalVideo:"https://www.youtube.com/embed/CFjUdjwENRk",
-    matchImages:[
-      {img:"assets/match/psychiatric/brain.png", name:"Brain"},
-      {img:"assets/match/psychiatric/sedatives.png", name:"Sedatives"},
-      {img:"assets/match/psychiatric/psychotherapy.png", name:"Psychotherapy"},
-      {img:"assets/match/psychiatric/depression.png", name:"Depression"},
-      {img:"assets/match/psychiatric/ocd.png", name:"OCD الوسواس القهري"},
-      {img:"assets/match/psychiatric/calm-room.png", name:"Calm room"}
+    id: "psychiatric",
+    num: "06",
+    title: "فرع التمريض النفسي",
+    desc: "الصحة النفسية جزء لا يتجزأ من الصحة العامة.",
+    img: "file_0000000095b8821092eb68234eebb6b0.png",
+    introVideo: "https://www.youtube.com/embed/hoKOJDbIvmk",
+    practicalVideo: "https://www.youtube.com/embed/CFjUdjwENRk",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_000000002b1c82109cc69137bb7224ba.png", name:"Brain"},
+      {img:"file_000000000178821091e05ee47a220ec2.png", name:"Sedatives"},
+      {img:"file_0000000016108210b8143eb6bc0cccf3.png", name:"Psychotherapy"},
+      {img:"file_00000000959082109fe882381b29de11.png", name:"Depression"},
+      {img:"file_00000000841c821095c63ab1ee50cef0.png", name:"OCD الوسواس القهري"},
+      {img:"file_0000000002bc8210bf3a74759866bd8f.png", name:"Calm room"}
     ],
-    mcq:[
+    mcq: [
       {q:"المرض النفسي هو؟", options:["ضعف شخصية","حالة صحية تحتاج فهم وعلاج","جنون","عقاب"], correct:1},
       {q:"أفضل أسلوب للتعامل مع المريض النفسي؟", options:["الاستهزاء","الإصغاء بدون حكم","التجاهل","الصراخ"], correct:1},
       {q:"الاكتئاب من علاماته؟", options:["حزن مستمر وفقدان الاهتمام","فرح زائد","نشاط مفرط","لا شيء"], correct:0},
@@ -276,7 +272,7 @@ const BRANCHES = [
       {q:"معهد الأمل يختص بـ؟", options:["الصم والبكم","المكفوفين","المسنين","الأطفال"], correct:0},
       {q:"دار المسنين تقدم؟", options:["رعاية وحب للمسنين","تعليم فقط","علاج نفسي فقط","لا شيء"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"الصحة النفسية لا تقل أهمية عن الصحة الجسدية", correct:true},
       {q:"يجب على الممرض النفسي الاستماع للمريض باهتمام دون إصدار الأحكام", correct:true},
       {q:"الاكتئاب مجرد حالة حزن عابرة ولا يحتاج إلى اهتمام", correct:false},
@@ -290,20 +286,23 @@ const BRANCHES = [
     ]
   },
   {
-    id:"community",
-    num:"07",
-    title:"فرع صحة المجتمع",
-    desc:"الوقاية وتعزيز الصحة على مستوى المجتمع.",
-    img:"assets/branches/community.png",
-    introVideo:"https://www.youtube.com/embed/NUE33nEIWhw",
-    practicalVideo:"https://www.youtube.com/embed/O7PMpTfzuMU",
-    matchImages:[
-      {img:"assets/match/community/vaccine.png", name:"Vaccine"},
-      {img:"assets/match/community/soap.png", name:"Soap"},
-      {img:"assets/match/community/mosquito-net.png", name:"Mosquito net"},
-      {img:"assets/match/community/clean-water.png", name:"Clean water"}
+    id: "community",
+    num: "07",
+    title: "فرع صحة المجتمع",
+    desc: "الوقاية وتعزيز الصحة على مستوى المجتمع.",
+    img: "file_000000009fd882108d5dd31f6c023db3.png",
+    introVideo: "https://www.youtube.com/embed/NUE33nEIWhw",
+    practicalVideo: "https://www.youtube.com/embed/O7PMpTfzuMU",
+    btnIntro: "file_00000000a3888210b1d228af5969c4fe.png",
+    btnPractical: "file_00000000fa80821082c25674088705ee.png",
+    btnActivity: "file_0000000022108210a168a58cb90d17ed.png",
+    match: [
+      {img:"file_000000006fa082108b4ca138c329b98e.png", name:"Vaccine"},
+      {img:"file_0000000038108210b3940c5c415b074a.png", name:"Soap"},
+      {img:"file_000000008ab08210b3602f2eaea31c15.png", name:"Mosquito net"},
+      {img:"file_00000000f15c821087f2b4f5038eb18a.png", name:"Clean water"}
     ],
-    mcq:[
+    mcq: [
       {q:"أهم إجراء للوقاية من العدوى؟", options:["غسل اليدين","لبس الكمامة فقط","الأكل الجيد","النوم مبكراً"], correct:0},
       {q:"الملاريا تنتقل بواسطة؟", options:["البعوض","الهواء","الماء","الطعام"], correct:0},
       {q:"الكوليرا تنتقل عن طريق؟", options:["الماء الملوث","الهواء","اللمس","البعوض"], correct:0},
@@ -315,7 +314,7 @@ const BRANCHES = [
       {q:"الوقاية من الأمراض تكون؟", options:["أرخص وأقوى من العلاج","أغلى من العلاج","غير مهمة","صعبة"], correct:0},
       {q:"التخلص الآمن من النفايات يقلل؟", options:["انتشار العدوى","الطعام","الماء","الهواء"], correct:0}
     ],
-    tf:[
+    tf: [
       {q:"غسل اليدين بالماء والصابون يساعد على الوقاية من الأمراض", correct:true},
       {q:"التطعيمات تساعد على حماية الإنسان من بعض الأمراض المعدية", correct:true},
       {q:"شرب الماء النظيف ضروري للحفاظ على صحة الإنسان", correct:true},
@@ -329,6 +328,3 @@ const BRANCHES = [
     ]
   }
 ];
-
-// دوال مساعدة
-function getBranchById(id){ return BRANCHES.find(b=>b.id===id); }

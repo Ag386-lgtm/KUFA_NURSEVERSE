@@ -12,7 +12,7 @@
 <!-- القائمة الجانبية -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <h3>القائمة</h3>
+    <h3>القائمة الرئيسية</h3>
     <button class="close-btn" onclick="toggleSidebar()">×</button>
   </div>
   <ul>
@@ -21,7 +21,12 @@
     <li><a href="#branches" onclick="showBranches()">🏛️ التعرّف على الفروع</a></li>
     <li><a href="#about" onclick="toggleSidebar()">ℹ️ عن اليوم المفتوح</a></li>
   </ul>
-  <button class="btn btn-outline themeToggleBtn" style="margin-top:auto; color:var(--text); border-color:var(--border);">🌙 الوضع الليلي</button>
+  
+  <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
+    <button class="btn btn-outline themeToggleBtn" style="width: 100%; color: var(--text); border-color: var(--border);">
+      🌙 الوضع الليلي
+    </button>
+  </div>
 </aside>
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
@@ -38,7 +43,7 @@
   <div class="hero-content">
     <h1>كلية التمريض – جامعة الكوفة</h1>
     <h2>بوابتكم إلى عالم التمريض والعلوم الصحية</h2>
-    <div class="hero-text">
+    <div class="hero-text glass-panel">
       <p>مرحباً بكم في الموقع التعريفي لكلية التمريض في جامعة الكوفة.</p>
       <p>من هنا تبدأ رحلتكم لاكتشاف عالم التمريض، والتعرّف على الفروع العلمية والتخصصات الأكاديمية، والمهارات العملية التي تسهم في إعداد طلبة يمتلكون المعرفة العلمية والمهارات التمريضية والقدرة على تقديم الرعاية الصحية.</p>
       <p>يأخذكم هذا الموقع في جولة تعليمية تفاعلية بين فروع الكلية، ومختبراتها، ومجالاتها العلمية والعملية، من خلال الفيديوهات التعريفية والأنشطة التعليمية والتحديات التفاعلية.</p>
@@ -47,22 +52,21 @@
     </div>
     <div class="hero-buttons">
       <button class="btn btn-primary btn-lg" onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">🚀 ابدأ رحلتك</button>
-      <button class="btn btn-outline themeToggleBtn">🌙 الوضع الليلي</button>
     </div>
   </div>
 </header>
 
 <!-- شاشة البداية -->
-<section id="start" class="start-section">
-  <div class="start-card">
+<section id="start" class="start-section hidden">
+  <div class="start-card glass-panel">
     <h2>مرحباً بكم في اليوم المفتوح</h2>
     <h3>كلية التمريض</h3>
     <p>اكتشف فروع التمريض، وتعرّف على تخصصاتها، وخض تجربة تعليمية تفاعلية.</p>
-    <button class="btn btn-primary btn-lg" onclick="showBranches()">🚀 ابدأ رحلتك (دخول الفروع)</button>
+    <button class="btn btn-primary btn-lg" onclick="showBranches()">🚀 دخول الفروع</button>
   </div>
 </section>
 
-<!-- قسم الفروع -->
+<!-- قسم الفروع (صفحة مستقلة) -->
 <section id="branches" class="branches-section hidden">
   <div class="section-title">
     <h2>🏛️ فروع الكلية</h2>
@@ -84,7 +88,7 @@
 <!-- قسم الحالات الحرجة -->
 <section id="criticalSection" class="branch-detail hidden">
   <button class="back-btn" onclick="backToAdults()">← رجوع لفرع البالغين</button>
-  <div class="critical-content" id="criticalContent"></div>
+  <div class="critical-content glass-panel" id="criticalContent"></div>
 </section>
 
 <!-- قسم اللعبة -->
@@ -101,7 +105,7 @@
   </div>
 
   <div id="stage1" class="stage">
-    <h3>🧩 طابق الصورة مع الاسم</h3>
+    <h3>🧩 طابق الصورة مع الاسم (قم باختيار صورة ثم اختيار اسمها الصحيح)</h3>
     <div class="match-container">
       <div class="match-col" id="imagesCol"></div>
       <div class="match-col" id="namesCol"></div>
@@ -111,28 +115,30 @@
   <div id="stage2" class="stage hidden">
     <h3>❓ اختر الإجابة الصحيحة</h3>
     <div id="mcqContainer" class="mcq-container"></div>
-    <button class="btn btn-primary" onclick="submitMCQ()">إرسال الإجابات</button>
+    <button class="btn btn-primary btn-lg" style="margin-top: 20px;" onclick="submitMCQ()">إرسال الإجابات</button>
   </div>
 
   <div id="stage3" class="stage hidden">
     <h3>✅ صح أم خطأ</h3>
     <div id="tfContainer" class="tf-container"></div>
-    <button class="btn btn-primary" onclick="submitTF()">إرسال الإجابات</button>
+    <button class="btn btn-primary btn-lg" style="margin-top: 20px;" onclick="submitTF()">إرسال الإجابات</button>
   </div>
 
   <div id="stage4" class="stage hidden">
-    <div class="result-card">
+    <div class="result-card glass-panel">
       <h2>🏆 نتيجتك النهائية</h2>
       <div class="score-circle" id="scoreCircle"><span id="finalScore">0</span>%</div>
       <p id="resultMessage"></p>
-      <button class="btn btn-primary" onclick="downloadCert()">📜 تحميل الشهادة</button>
-      <button class="btn btn-outline" onclick="retryGame()">🔄 إعادة المحاولة</button>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+        <button class="btn btn-primary" onclick="downloadCert()">📜 تحميل الشهادة</button>
+        <button class="btn btn-outline" style="color: var(--text); border-color: var(--border);" onclick="retryGame()">🔄 إعادة المحاولة</button>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- عن اليوم المفتوح -->
-<section id="about" class="about-section">
+<section id="about" class="about-section glass-panel hidden">
   <h2>ℹ️ عن اليوم المفتوح</h2>
   <p>اليوم المفتوح في كلية التمريض – جامعة الكوفة هو فعالية تعليمية تفاعلية تهدف إلى تعريف الطلبة والزوار بفروع الكلية وتخصصاتها ومهاراتها العملية، من خلال جولات تعليمية وفيديوهات تعريفية وألعاب تفاعلية تختبر المعرفة وتنمي المهارات.</p>
 </section>

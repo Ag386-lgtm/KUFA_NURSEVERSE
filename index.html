@@ -5,54 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كلية التمريض – جامعة الكوفة | اليوم المفتوح</title>
 <link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- ===== Splash / Hero ===== -->
+<!-- القائمة الجانبية -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>القائمة</h3>
+    <button class="close-btn" onclick="toggleSidebar()">×</button>
+  </div>
+  <ul>
+    <li><a href="#hero" onclick="toggleSidebar()">🏠 الرئيسية</a></li>
+    <li><a href="#start" onclick="toggleSidebar()">🧭 ابدأ رحلتك</a></li>
+    <li><a href="#branches" onclick="showBranches()">🏛️ التعرّف على الفروع</a></li>
+    <li><a href="#about" onclick="toggleSidebar()">ℹ️ عن اليوم المفتوح</a></li>
+  </ul>
+  <button class="btn btn-outline themeToggleBtn" style="margin-top:auto; color:var(--text); border-color:var(--border);">🌙 الوضع الليلي</button>
+</aside>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- الواجهة الرئيسية -->
 <header class="hero" id="hero">
   <nav class="topnav">
     <div class="logos">
-      <img src="assets/logo-nursing.png" alt="شعار كلية التمريض" class="logo">
-      <img src="assets/logo-kufa.png" alt="شعار جامعة الكوفة" class="logo">
+      <img src="IMG_20261127_060736_285.jpg" alt="شعار كلية التمريض" class="logo" onerror="this.style.display='none'">
+      <img src="IMG_20261127_060745_647.jpg" alt="شعار جامعة الكوفة" class="logo" onerror="this.style.display='none'">
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
   </nav>
 
   <div class="hero-content">
     <h1>كلية التمريض – جامعة الكوفة</h1>
     <h2>بوابتكم إلى عالم التمريض والعلوم الصحية</h2>
-    <p>مرحباً بكم في الموقع التعريفي لكلية التمريض في جامعة الكوفة.<br>
-    من هنا تبدأ رحلتكم لاكتشاف عالم التمريض، والتعرّف على الفروع العلمية والتخصصات الأكاديمية، والمهارات العملية التي تسهم في إعداد طلبة يمتلكون المعرفة العلمية والمهارات التمريضية والقدرة على تقديم الرعاية الصحية.</p>
-    <p>يأخذكم هذا الموقع في جولة تعليمية تفاعلية بين فروع الكلية، ومختبراتها، ومجالاتها العلمية والعملية، من خلال الفيديوهات التعريفية والأنشطة التعليمية والتحديات التفاعلية.</p>
-    <p class="cta-text">اكتشف فروعنا، تعرّف على تخصصاتنا، واختبر معلوماتك في رحلة مليئة بالمعرفة والتفاعل.</p>
-
+    <div class="hero-text">
+      <p>مرحباً بكم في الموقع التعريفي لكلية التمريض في جامعة الكوفة.</p>
+      <p>من هنا تبدأ رحلتكم لاكتشاف عالم التمريض، والتعرّف على الفروع العلمية والتخصصات الأكاديمية، والمهارات العملية التي تسهم في إعداد طلبة يمتلكون المعرفة العلمية والمهارات التمريضية والقدرة على تقديم الرعاية الصحية.</p>
+      <p>يأخذكم هذا الموقع في جولة تعليمية تفاعلية بين فروع الكلية، ومختبراتها، ومجالاتها العلمية والعملية، من خلال الفيديوهات التعريفية والأنشطة التعليمية والتحديات التفاعلية.</p>
+      <p>اكتشف فروعنا، تعرّف على تخصصاتنا، واختبر معلوماتك في رحلة مليئة بالمعرفة والتفاعل.</p>
+      <p class="cta-text">ابدأ رحلتك الآن واكتشف عالم التمريض!</p>
+    </div>
     <div class="hero-buttons">
-      <a href="#branches" class="btn btn-primary">🚀 ابدأ رحلتك</a>
-      <button class="btn btn-outline" id="themeBtn" title="تبديل الوضع">🌙 الوضع الليلي</button>
+      <button class="btn btn-primary btn-lg" onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">🚀 ابدأ رحلتك</button>
+      <button class="btn btn-outline themeToggleBtn">🌙 الوضع الليلي</button>
     </div>
   </div>
 </header>
 
-<!-- ===== Sidebar ===== -->
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-header">
-    <h3>القائمة</h3>
-    <button class="close-btn" id="closeSidebar">×</button>
+<!-- شاشة البداية -->
+<section id="start" class="start-section">
+  <div class="start-card">
+    <h2>مرحباً بكم في اليوم المفتوح</h2>
+    <h3>كلية التمريض</h3>
+    <p>اكتشف فروع التمريض، وتعرّف على تخصصاتها، وخض تجربة تعليمية تفاعلية.</p>
+    <button class="btn btn-primary btn-lg" onclick="showBranches()">🚀 ابدأ رحلتك (دخول الفروع)</button>
   </div>
-  <ul>
-    <li><a href="#hero">🏠 الرئيسية</a></li>
-    <li><a href="#branches">🧭 ابدأ رحلتك</a></li>
-    <li><a href="#branches">🏛️ التعرّف على الفروع</a></li>
-    <li><a href="#about">ℹ️ عن اليوم المفتوح</a></li>
-  </ul>
-  <button class="btn btn-outline themeBtnSide">🌙 الوضع الليلي</button>
-</aside>
-<div class="overlay" id="overlay"></div>
+</section>
 
-<!-- ===== Branches Section ===== -->
-<section id="branches" class="branches-section">
+<!-- قسم الفروع -->
+<section id="branches" class="branches-section hidden">
   <div class="section-title">
     <h2>🏛️ فروع الكلية</h2>
     <p>اختر الفرع الذي تريد استكشافه</p>
@@ -60,9 +71,9 @@
   <div class="branches-grid" id="branchesGrid"></div>
 </section>
 
-<!-- ===== Branch Detail View ===== -->
+<!-- تفاصيل الفرع -->
 <section id="branchDetail" class="branch-detail hidden">
-  <button class="back-btn" id="backBtn">← رجوع للفروع</button>
+  <button class="back-btn" onclick="goBackToBranches()">← رجوع للفروع</button>
   <div class="branch-header">
     <h2 id="branchTitle"></h2>
     <p id="branchDesc"></p>
@@ -70,17 +81,15 @@
   <div class="branch-modules" id="branchModules"></div>
 </section>
 
-<!-- ===== Video Modal ===== -->
-<div class="modal" id="videoModal">
-  <div class="modal-content">
-    <button class="modal-close" id="closeVideo">×</button>
-    <div class="video-wrap"><iframe id="videoFrame" allowfullscreen></iframe></div>
-  </div>
-</div>
+<!-- قسم الحالات الحرجة -->
+<section id="criticalSection" class="branch-detail hidden">
+  <button class="back-btn" onclick="backToAdults()">← رجوع لفرع البالغين</button>
+  <div class="critical-content" id="criticalContent"></div>
+</section>
 
-<!-- ===== Activities / Game ===== -->
+<!-- قسم اللعبة -->
 <section id="gameSection" class="game-section hidden">
-  <button class="back-btn" id="backFromGame">← رجوع للفرع</button>
+  <button class="back-btn" onclick="exitGame()">← رجوع</button>
   <div class="game-header">
     <h2 id="gameTitle">🎮 ساحة الفعاليات</h2>
     <div class="progress-steps">
@@ -91,43 +100,38 @@
     </div>
   </div>
 
-  <!-- Stage 1: Matching -->
   <div id="stage1" class="stage">
-    <h3>🧩 المرحلة الأولى — طابق الصورة مع الاسم</h3>
+    <h3>🧩 طابق الصورة مع الاسم</h3>
     <div class="match-container">
       <div class="match-col" id="imagesCol"></div>
       <div class="match-col" id="namesCol"></div>
     </div>
   </div>
 
-  <!-- Stage 2: MCQ -->
   <div id="stage2" class="stage hidden">
-    <h3>❓ المرحلة الثانية — اختيار من متعدد</h3>
+    <h3>❓ اختر الإجابة الصحيحة</h3>
     <div id="mcqContainer" class="mcq-container"></div>
-    <button class="btn btn-primary" id="submitMcq">إرسال الإجابات</button>
+    <button class="btn btn-primary" onclick="submitMCQ()">إرسال الإجابات</button>
   </div>
 
-  <!-- Stage 3: True/False -->
   <div id="stage3" class="stage hidden">
-    <h3>✅ المرحلة الثالثة — صح أم خطأ</h3>
+    <h3>✅ صح أم خطأ</h3>
     <div id="tfContainer" class="tf-container"></div>
-    <button class="btn btn-primary" id="submitTf">إرسال الإجابات</button>
+    <button class="btn btn-primary" onclick="submitTF()">إرسال الإجابات</button>
   </div>
 
-  <!-- Stage 4: Results -->
   <div id="stage4" class="stage hidden">
     <div class="result-card">
       <h2>🏆 نتيجتك النهائية</h2>
-      <div class="score-circle"><span id="finalScore">0</span>%</div>
+      <div class="score-circle" id="scoreCircle"><span id="finalScore">0</span>%</div>
       <p id="resultMessage"></p>
-      <div class="result-breakdown" id="resultBreakdown"></div>
-      <button class="btn btn-primary" id="downloadCert">📜 تحميل الشهادة</button>
-      <button class="btn btn-outline" id="retryGame">🔄 إعادة المحاولة</button>
+      <button class="btn btn-primary" onclick="downloadCert()">📜 تحميل الشهادة</button>
+      <button class="btn btn-outline" onclick="retryGame()">🔄 إعادة المحاولة</button>
     </div>
   </div>
 </section>
 
-<!-- ===== About Section ===== -->
+<!-- عن اليوم المفتوح -->
 <section id="about" class="about-section">
   <h2>ℹ️ عن اليوم المفتوح</h2>
   <p>اليوم المفتوح في كلية التمريض – جامعة الكوفة هو فعالية تعليمية تفاعلية تهدف إلى تعريف الطلبة والزوار بفروع الكلية وتخصصاتها ومهاراتها العملية، من خلال جولات تعليمية وفيديوهات تعريفية وألعاب تفاعلية تختبر المعرفة وتنمي المهارات.</p>
@@ -136,6 +140,14 @@
 <footer>
   <p>© كلية التمريض – جامعة الكوفة | اليوم المفتوح</p>
 </footer>
+
+<!-- نافذة الفيديو -->
+<div class="modal" id="videoModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeVideo()">×</button>
+    <div class="video-wrap"><iframe id="videoFrame" allowfullscreen allow="autoplay"></iframe></div>
+  </div>
+</div>
 
 <script src="data.js"></script>
 <script src="script.js"></script>

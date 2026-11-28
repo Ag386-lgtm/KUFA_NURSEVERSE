@@ -8,17 +8,23 @@ function setTheme(t) {
 setTheme(localStorage.getItem('theme') || 'light');
 themeBtns.forEach(b => b.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
-// القائمة الجانبية
+// فتح وإغلاق القائمة الجانبية
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
-function toggleSidebar() {
-  sidebar.classList.toggle('open');
-  overlay.classList.toggle('show');
+
+function openSidebar() {
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+}
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
 }
 
 // بناء شبكة الفروع (مرة واحدة فقط)
 const branchesGrid = document.getElementById('branchesGrid');
-if(branchesGrid.children.length === 0) {
+if(branchesGrid && branchesGrid.children.length === 0) {
   BRANCHES.forEach(b => {
     const card = document.createElement('div');
     card.className = 'branch-card';
@@ -43,39 +49,33 @@ const gameSection = document.getElementById('gameSection');
 const aboutSection = document.getElementById('aboutSection');
 
 function hideAllSections() {
-  heroSection.classList.add('hidden');
-  branchesSection.classList.add('hidden');
-  branchDetailSection.classList.add('hidden');
-  criticalSection.classList.add('hidden');
-  gameSection.classList.add('hidden');
-  aboutSection.classList.add('hidden');
+  if(heroSection) heroSection.classList.add('hidden');
+  if(branchesSection) branchesSection.classList.add('hidden');
+  if(branchDetailSection) branchDetailSection.classList.add('hidden');
+  if(criticalSection) criticalSection.classList.add('hidden');
+  if(gameSection) gameSection.classList.add('hidden');
+  if(aboutSection) aboutSection.classList.add('hidden');
 }
 
 function goHome() {
-  toggleSidebar();
+  closeSidebar();
   hideAllSections();
-  heroSection.classList.remove('hidden');
+  if(heroSection) heroSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function goStart() {
-  toggleSidebar();
-  hideAllSections();
-  heroSection.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
+// الدالة المسؤولة عن الانتقال لصفحة الفروع
 function showBranches() {
-  toggleSidebar();
+  closeSidebar();
   hideAllSections();
-  branchesSection.classList.remove('hidden');
+  if(branchesSection) branchesSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function showAbout() {
-  toggleSidebar();
+  closeSidebar();
   hideAllSections();
-  aboutSection.classList.remove('hidden');
+  if(aboutSection) aboutSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -83,6 +83,8 @@ function showAbout() {
 let currentBranch = null;
 function openBranch(id) {
   currentBranch = BRANCHES.find(b => b.id === id);
+  if(!currentBranch) return;
+
   document.getElementById('branchTitle').textContent = currentBranch.title;
   document.getElementById('branchDesc').textContent = currentBranch.desc;
   
@@ -103,7 +105,7 @@ function openBranch(id) {
       <div class="mc-body"><h3>03 — ساحة الفعاليات</h3><p>ثلاث مراحل من الألعاب والتحديات التعليمية.</p></div>
     </div>`;
 
-  if (currentBranch.id === 'adults') {
+  if (currentBranch.id === 'adults' && currentBranch.critical) {
     mods.innerHTML += `
       <div class="module-card critical" onclick="openCritical()">
         <img src="${currentBranch.btnActivity}" alt="حرجة" onerror="this.style.display='none'">
@@ -112,12 +114,13 @@ function openBranch(id) {
   }
 
   hideAllSections();
-  branchDetailSection.classList.remove('hidden');
+  if(branchDetailSection) branchDetailSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // قسم الحالات الحرجة
 function openCritical() {
+  if(!currentBranch || !currentBranch.critical) return;
   const c = currentBranch.critical;
   document.getElementById('criticalContent').innerHTML = `
     <h2>${c.title}</h2>
@@ -127,7 +130,7 @@ function openCritical() {
     </div>
   `;
   hideAllSections();
-  criticalSection.classList.remove('hidden');
+  if(criticalSection) criticalSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -163,7 +166,7 @@ function startGame(branchId, isCritical) {
   buildTF(data.tf);
 
   hideAllSections();
-  gameSection.classList.remove('hidden');
+  if(gameSection) gameSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

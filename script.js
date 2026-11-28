@@ -1,4 +1,4 @@
-// الوضع الليلي والنهاري
+// الوضع الليلي والنهاري (داخل القائمة الجانبية فقط)
 const themeBtns = document.querySelectorAll('.themeToggleBtn');
 function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
@@ -16,37 +16,53 @@ function toggleSidebar() {
   overlay.classList.toggle('show');
 }
 
-// بناء شبكة الفروع (صفحة مستقلة)
+// بناء شبكة الفروع (مرة واحدة فقط)
 const branchesGrid = document.getElementById('branchesGrid');
-BRANCHES.forEach(b => {
-  const card = document.createElement('div');
-  card.className = 'branch-card';
-  card.innerHTML = `
-    <img src="${b.img}" alt="${b.title}" onerror="this.style.background='#ccc'; this.alt='صورة غير متوفرة';">
-    <div class="bc-body">
-      <span>${b.num}</span>
-      <h3>${b.title}</h3>
-      <p>${b.desc}</p>
-    </div>`;
-  card.onclick = () => openBranch(b.id);
-  branchesGrid.appendChild(card);
-});
+if(branchesGrid.children.length === 0) {
+  BRANCHES.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'branch-card';
+    card.innerHTML = `
+      <img src="${b.img}" alt="${b.title}" onerror="this.style.background='#ccc'; this.alt='صورة غير متوفرة';">
+      <div class="bc-body">
+        <span>${b.num}</span>
+        <h3>${b.title}</h3>
+        <p>${b.desc}</p>
+      </div>`;
+    card.onclick = () => openBranch(b.id);
+    branchesGrid.appendChild(card);
+  });
+}
 
-// التنقل بين الصفحات
-const startSection = document.getElementById('start');
-const branchesSection = document.getElementById('branches');
-const branchDetail = document.getElementById('branchDetail');
+// إدارة التنقل بين الصفحات (شاشات منفصلة)
+const heroSection = document.getElementById('heroSection');
+const branchesSection = document.getElementById('branchesSection');
+const branchDetailSection = document.getElementById('branchDetailSection');
 const criticalSection = document.getElementById('criticalSection');
 const gameSection = document.getElementById('gameSection');
-const aboutSection = document.getElementById('about');
+const aboutSection = document.getElementById('aboutSection');
 
 function hideAllSections() {
-  startSection.classList.add('hidden');
+  heroSection.classList.add('hidden');
   branchesSection.classList.add('hidden');
-  branchDetail.classList.add('hidden');
+  branchDetailSection.classList.add('hidden');
   criticalSection.classList.add('hidden');
   gameSection.classList.add('hidden');
   aboutSection.classList.add('hidden');
+}
+
+function goHome() {
+  toggleSidebar();
+  hideAllSections();
+  heroSection.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goStart() {
+  toggleSidebar();
+  hideAllSections();
+  heroSection.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function showBranches() {
@@ -56,15 +72,11 @@ function showBranches() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function goBackToBranches() {
+function showAbout() {
+  toggleSidebar();
   hideAllSections();
-  branchesSection.classList.remove('hidden');
+  aboutSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function backToAdults() {
-  hideAllSections();
-  openBranch('adults');
 }
 
 // فتح الفرع
@@ -100,7 +112,7 @@ function openBranch(id) {
   }
 
   hideAllSections();
-  branchDetail.classList.remove('hidden');
+  branchDetailSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -178,7 +190,7 @@ function buildMatching(pairs) {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/80?text=?'"><span>صورة ${i + 1}</span>`;
+    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/90?text=?'"><span>صورة ${i + 1}</span>`;
     el.onclick = () => selectMatch(el, 'img');
     imgCol.appendChild(el);
   });
@@ -188,7 +200,7 @@ function buildMatching(pairs) {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.innerHTML = `<span style="font-weight:800; font-size:1.2rem;">${p.name}</span>`;
+    el.innerHTML = `<span style="font-weight:900; font-size:1.4rem;">${p.name}</span>`;
     el.onclick = () => selectMatch(el, 'name');
     nameCol.appendChild(el);
   });
@@ -218,6 +230,7 @@ function selectMatch(el, type) {
           document.getElementById('stage1').classList.add('hidden');
           document.getElementById('stage2').classList.remove('hidden');
           updateSteps(2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }, 800);
       }
     } else {
@@ -354,13 +367,13 @@ function downloadCert() {
   
   ctx.textAlign = 'center';
   ctx.fillStyle = '#0052cc'; ctx.font = 'bold 60px Cairo, Arial'; ctx.fillText('شهادة إنجاز', 600, 160);
-  ctx.fillStyle = '#1a202c'; ctx.font = '35px Cairo, Arial'; ctx.fillText('كلية التمريض – جامعة الكوفة | اليوم المفتوح', 600, 230);
+  ctx.fillStyle = '#0f172a'; ctx.font = '35px Cairo, Arial'; ctx.fillText('كلية التمريض – جامعة الكوفة | اليوم المفتوح', 600, 230);
   ctx.font = '30px Cairo, Arial'; ctx.fillText('تشهد هذه الشهادة بأن الطالب/الطالبة قد أكمل/ت', 600, 320);
   
   ctx.fillStyle = '#00d2ff'; ctx.font = 'bold 45px Cairo, Arial'; ctx.fillText(lastResult.title, 600, 390);
-  ctx.fillStyle = '#1a202c'; ctx.font = '35px Cairo, Arial'; ctx.fillText(`بنتيجة نهائية: ${lastResult.pct}%`, 600, 470);
+  ctx.fillStyle = '#0f172a'; ctx.font = '35px Cairo, Arial'; ctx.fillText(`بنتيجة نهائية: ${lastResult.pct}%`, 600, 470);
   ctx.font = '26px Cairo, Arial'; ctx.fillText(`المطابقة: ${lastResult.match} | الخيارات: ${lastResult.mcq} | صح/خطأ: ${lastResult.tf}`, 600, 530);
-  ctx.fillStyle = '#4a5568'; ctx.font = '24px Cairo, Arial'; ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, 600, 600);
+  ctx.fillStyle = '#475569'; ctx.font = '24px Cairo, Arial'; ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, 600, 600);
   ctx.fillStyle = '#0052cc'; ctx.font = 'bold 30px Cairo, Arial'; ctx.fillText('🎉 مبروك هذا الإنجاز!', 600, 700);
 
   const link = document.createElement('a');

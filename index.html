@@ -29,7 +29,7 @@
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<!-- زر القائمة العائم (يظهر في جميع الصفحات) -->
+<!-- زر القائمة العائم -->
 <button class="floating-menu-btn" onclick="openSidebar()">☰ القائمة</button>
 
 <!-- 1. صفحة الواجهة الرئيسية -->
@@ -59,7 +59,7 @@
   </div>
 </header>
 
-<!-- 2. صفحة الفروع المستقلة -->
+<!-- 2. صفحة الفروع -->
 <section id="branchesSection" class="branches-section hidden">
   <button class="back-btn" onclick="goHome()">← رجوع للرئيسية</button>
   <div class="section-title">
@@ -85,7 +85,7 @@
   <div class="critical-content glass-panel" id="criticalContent"></div>
 </section>
 
-<!-- 5. صفحة اللعبة (ساحة الفعاليات) -->
+<!-- 5. صفحة اللعبة -->
 <section id="gameSection" class="game-section hidden">
   <button class="back-btn" onclick="exitGame()">← رجوع</button>
   <div class="game-header">
@@ -144,13 +144,15 @@
   <p>© كلية التمريض – جامعة الكوفة | اليوم المفتوح</p>
 </footer>
 
-<!-- نافذة الفيديو -->
+<!-- نافذة الفيديو مع أزرار التنقل -->
 <div class="modal" id="videoModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeVideo()">×</button>
     <div class="video-wrap"><iframe id="videoFrame" allowfullscreen allow="autoplay"></iframe></div>
-    <div id="videoNextStepContainer" class="hidden" style="text-align: center; padding: 20px; background: #000;">
-      <button class="btn btn-primary btn-lg" onclick="goToNextFromVideo()">الانتقال للخطوة التالية →</button>
+    <div class="video-nav-buttons">
+      <button class="btn btn-primary" id="vBtnIntro" onclick="navFromVideo('intro')">01 — تعرّف على الفرع</button>
+      <button class="btn btn-primary" id="vBtnPractical" onclick="navFromVideo('practical')">02 — الجانب العملي</button>
+      <button class="btn btn-primary" id="vBtnActivity" onclick="navFromVideo('activity')">03 — ساحة الفعاليات</button>
     </div>
   </div>
 </div>

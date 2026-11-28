@@ -12,31 +12,32 @@
 <!-- القائمة الجانبية -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <h3>القائمة</h3>
-    <button class="close-btn" onclick="toggleSidebar()">×</button>
+    <h3>القائمة الرئيسية</h3>
+    <button class="close-btn" onclick="closeSidebar()">×</button>
   </div>
   <ul>
-    <li><a href="#hero" onclick="goHome()">🏠 الرئيسية</a></li>
-    <li><a href="#start" onclick="goStart()">🧭 ابدأ رحلتك</a></li>
-    <li><a href="#branches" onclick="showBranches()">🏛️ التعرّف على الفروع</a></li>
-    <li><a href="#about" onclick="showAbout()">ℹ️ عن اليوم المفتوح</a></li>
+    <li><a href="#" onclick="goHome()">🏠 الرئيسية</a></li>
+    <li><a href="#" onclick="showBranches()">🏛️ التعرّف على الفروع</a></li>
+    <li><a href="#" onclick="showAbout()">ℹ️ عن اليوم المفتوح</a></li>
   </ul>
+  
+  <!-- زر الوضع الليلي داخل القائمة -->
   <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
-    <button class="btn themeToggleBtn" style="width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);">
+    <button class="btn themeToggleBtn" style="width: 100%; background: var(--bg); color: var(--text); border: 2px solid var(--border); font-weight: bold;">
       🌙 الوضع الليلي
     </button>
   </div>
 </aside>
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<!-- الواجهة الرئيسية (Hero) -->
+<!-- 1. صفحة الواجهة الرئيسية -->
 <header class="hero" id="heroSection">
   <nav class="topnav">
     <div class="logos">
       <img src="IMG_20261127_060736_285.jpg" alt="شعار كلية التمريض" class="logo" onerror="this.style.display='none'">
       <img src="IMG_20261127_060745_647.jpg" alt="شعار جامعة الكوفة" class="logo" onerror="this.style.display='none'">
     </div>
-    <button class="menu-toggle" onclick="toggleSidebar()">☰ القائمة</button>
+    <button class="menu-toggle" onclick="openSidebar()">☰ القائمة</button>
   </nav>
 
   <div class="hero-content">
@@ -50,13 +51,15 @@
       <p>اكتشف فروعنا، تعرّف على تخصصاتنا، واختبر معلوماتك في رحلة مليئة بالمعرفة والتفاعل.</p>
       <p class="cta-text">ابدأ رحلتك الآن واكتشف عالم التمريض!</p>
     </div>
+    
     <div class="hero-buttons">
+      <!-- هذا الزر ينقل مباشرة لصفحة الفروع -->
       <button class="btn btn-primary btn-lg pulse-btn" onclick="showBranches()">🚀 ابدأ رحلتك الآن</button>
     </div>
   </div>
 </header>
 
-<!-- صفحة الفروع (مستقلة) -->
+<!-- 2. صفحة الفروع المستقلة -->
 <section id="branchesSection" class="branches-section hidden">
   <div class="section-title">
     <h2>فروع الكلية</h2>
@@ -65,7 +68,7 @@
   <div class="branches-grid" id="branchesGrid"></div>
 </section>
 
-<!-- صفحة تفاصيل الفرع -->
+<!-- 3. صفحة تفاصيل الفرع -->
 <section id="branchDetailSection" class="branch-detail hidden">
   <button class="back-btn" onclick="showBranches()">← رجوع للفروع</button>
   <div class="branch-header">
@@ -75,13 +78,13 @@
   <div class="branch-modules" id="branchModules"></div>
 </section>
 
-<!-- صفحة الحالات الحرجة -->
+<!-- 4. صفحة الحالات الحرجة -->
 <section id="criticalSection" class="critical-section hidden">
   <button class="back-btn" onclick="openBranch('adults')">← رجوع لفرع البالغين</button>
   <div class="critical-content glass-panel" id="criticalContent"></div>
 </section>
 
-<!-- صفحة اللعبة (ساحة الفعاليات) -->
+<!-- 5. صفحة اللعبة (ساحة الفعاليات) -->
 <section id="gameSection" class="game-section hidden">
   <button class="back-btn" onclick="exitGame()">← رجوع</button>
   <div class="game-header">
@@ -127,7 +130,7 @@
   </div>
 </section>
 
-<!-- صفحة عن اليوم المفتوح -->
+<!-- 6. صفحة عن اليوم المفتوح -->
 <section id="aboutSection" class="about-section glass-panel hidden">
   <h2>ℹ️ عن اليوم المفتوح</h2>
   <p>اليوم المفتوح في كلية التمريض – جامعة الكوفة هو فعالية تعليمية تفاعلية تهدف إلى تعريف الطلبة والزوار بفروع الكلية وتخصصاتها ومهاراتها العملية، من خلال جولات تعليمية وفيديوهات تعريفية وألعاب تفاعلية تختبر المعرفة وتنمي المهارات.</p>

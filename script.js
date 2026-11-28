@@ -79,7 +79,7 @@ function showAbout() {
 
 // فتح الفرع
 let currentBranch = null;
-let currentVideoNextAction = null; // ماذا يحدث عند إغلاق الفيديو
+let currentVideoAction = null; 
 
 function openBranch(id) {
   currentBranch = BRANCHES.find(b => b.id === id);
@@ -92,11 +92,11 @@ function openBranch(id) {
   mods.innerHTML = '';
 
   mods.innerHTML += `
-    <div class="module-card" onclick="openVideo('${currentBranch.introVideo}', '${currentBranch.id}')">
+    <div class="module-card" onclick="openVideo('${currentBranch.introVideo}', 'intro')">
       <img src="${currentBranch.btnIntro}" alt="تعرف" onerror="this.style.display='none'">
       <div class="mc-body"><h3>01 — تعرّف على الفرع</h3><p>فيديو تعريفي بالفرع وأهدافه ومواده الدراسية.</p></div>
     </div>
-    <div class="module-card" onclick="openVideo('${currentBranch.practicalVideo}', '${currentBranch.id}')">
+    <div class="module-card" onclick="openVideo('${currentBranch.practicalVideo}', 'practical')">
       <img src="${currentBranch.btnPractical}" alt="عملي" onerror="this.style.display='none'">
       <div class="mc-body"><h3>02 — الجانب العملي</h3><p>فيديوهات المهارات والتطبيقات العملية.</p></div>
     </div>
@@ -135,23 +135,17 @@ function openCritical() {
 }
 
 // الفيديو
-function openVideo(url, branchId) {
+let activeVideoType = null;
+
+function openVideo(url, type) {
+  activeVideoType = type;
   document.getElementById('videoFrame').src = url + '?autoplay=1';
-  document.getElementById('videoNextStepContainer').classList.add('hidden');
   document.getElementById('videoModal').classList.add('show');
   
-  // إظهار زر الانتقال للخطوة التالية بعد 5 ثوانٍ كخيار
-  setTimeout(() => {
-    const nextContainer = document.getElementById('videoNextStepContainer');
-    nextContainer.classList.remove('hidden');
-    currentVideoNextAction = () => {
-      closeVideo();
-      if(url.includes('embed')) {
-        // إذا كان فيديو تعريفي، ينقل للألعاب (أو يمكنك جعله ينقل للجانب العملي)
-        startGame(branchId, false);
-      }
-    };
-  }, 3000);
+  // إظهار وإخفاء أزرار التنقل
+  document.getElementById('vBtnIntro').style.display = type === 'intro' ? 'none' : 'inline-flex';
+  document.getElementById('vBtnPractical').style.display = type === 'practical' ? 'none' : 'inline-flex';
+  document.getElementById('vBtnActivity').style.display = 'inline-flex';
 }
 
 function closeVideo() {
@@ -159,17 +153,20 @@ function closeVideo() {
   document.getElementById('videoFrame').src = '';
 }
 
-function goToNextFromVideo() {
-  if(currentVideoNextAction) currentVideoNextAction();
+function navFromVideo(destination) {
+  closeVideo();
+  if(destination === 'intro') openVideo(currentBranch.introVideo, 'intro');
+  else if(destination === 'practical') openVideo(currentBranch.practicalVideo, 'practical');
+  else if(destination === 'activity') startGame(currentBranch.id, false);
 }
 
 // ==========================================
-// منطق اللعبة (المراحل الثلاث معاً)
+// منطق اللعبة
 // ==========================================
 let gameState = { branchId: null, isCritical: false, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, selections: {} };
 let matchSelectedImg = null;
 let matchSelectedName = null;
-let matchRemaining = 0;
+let matchProgress = 0;
 
 function startGame(branchId, isCritical) {
   gameState = { branchId, isCritical, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, selections: {} };
@@ -180,7 +177,7 @@ function startGame(branchId, isCritical) {
   
   document.querySelectorAll('.stage').forEach(s => s.classList.add('hidden'));
   document.getElementById('stage1').classList.remove('hidden');
-  document.getElementById('nextStageBtn').classList.add('hidden'); // إخفاء زر الانتقال حتى ينتهي
+  document.getElementById('nextStageBtn').classList.add('hidden');
   updateSteps(1);
 
   buildMatching(data.match);
@@ -202,30 +199,30 @@ function updateSteps(n) {
 
 function shuffle(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); }
 
-// المرحلة 1: المطابقة (بدون تصحيح فوري)
+// المرحلة 1: المطابقة
 function buildMatching(pairs) {
   const imgCol = document.getElementById('imagesCol');
   const nameCol = document.getElementById('namesCol');
   imgCol.innerHTML = ''; nameCol.innerHTML = '';
   matchSelectedImg = null; matchSelectedName = null;
   gameState.matchTotal = pairs.length;
-  matchRemaining = 0; // سنحسبها في النهاية
+  matchProgress = 0;
 
+  // بعثرة الصور
   shuffle(pairs).forEach((p, i) => {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.dataset.type = 'img';
     el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/90?text=?'"><span>صورة ${i + 1}</span>`;
     el.onclick = () => selectMatch(el, 'img');
     imgCol.appendChild(el);
   });
 
+  // بعثرة الأسماء
   shuffle(pairs).forEach(p => {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.dataset.type = 'name';
     el.innerHTML = `<span style="font-weight:900; font-size:1.4rem;">${p.name}</span>`;
     el.onclick = () => selectMatch(el, 'name');
     nameCol.appendChild(el);
@@ -233,6 +230,8 @@ function buildMatching(pairs) {
 }
 
 function selectMatch(el, type) {
+  if (el.classList.contains('matched')) return;
+  
   if (type === 'img') {
     if (matchSelectedImg) matchSelectedImg.classList.remove('selected');
     matchSelectedImg = el;
@@ -244,24 +243,22 @@ function selectMatch(el, type) {
 
   if (matchSelectedImg && matchSelectedName) {
     const a = matchSelectedImg, b = matchSelectedName;
-    // نقوم بتوصيلهما ونتركهما للتصحيح النهائي
+    
+    // تثبيت التوصيل
     a.classList.remove('selected'); b.classList.remove('selected');
     a.classList.add('matched'); b.classList.add('matched');
     
-    // حفظ الإجابة
     if(a.dataset.name === b.dataset.name) {
-      gameState.matchScore++; // إجابة صحيحة
-    } else {
-      a.dataset.isWrong = "true"; // علامة خطأ
-      b.dataset.isWrong = "true";
+      gameState.matchScore++; 
     }
     gameState.matchTotal++;
+    matchProgress++;
     
     matchSelectedImg = null; matchSelectedName = null;
     
     // إظهار زر الانتقال إذا انتهى الجميع
     const totalItems = document.querySelectorAll('#imagesCol .match-item').length;
-    if (gameState.matchTotal === totalItems) {
+    if (matchProgress === totalItems) {
       document.getElementById('nextStageBtn').classList.remove('hidden');
     }
   }
@@ -329,7 +326,7 @@ function buildTF(tfs) {
   });
 }
 
-// التصحيح النهائي وعرض النتيجة
+// التصحيح النهائي
 function submitFinalGame() {
   const branch = BRANCHES.find(b => b.id === gameState.branchId);
   const data = gameState.isCritical ? branch.critical : branch;
@@ -363,8 +360,7 @@ function submitFinalGame() {
   });
   gameState.tfScore = tfScore;
 
-  // 3. تصحيح المطابقة (تم بالفعل أثناء اللعب)
-  // نظهر الألوان في المطابقة
+  // 3. تصحيح المطابقة (نظرة سريعة)
   document.querySelectorAll('#imagesCol .match-item, #namesCol .match-item').forEach(el => {
     if(el.dataset.isWrong === "true") {
       el.classList.add('wrong');
@@ -376,7 +372,6 @@ function submitFinalGame() {
     }
   });
 
-  // عرض النتيجة
   setTimeout(() => {
     document.getElementById('stage3').classList.add('hidden');
     document.getElementById('stage4').classList.remove('hidden');

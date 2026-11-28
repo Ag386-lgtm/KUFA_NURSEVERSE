@@ -21,7 +21,6 @@
     <li><a href="#" onclick="showAbout()">ℹ️ عن اليوم المفتوح</a></li>
   </ul>
   
-  <!-- زر الوضع الليلي داخل القائمة -->
   <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
     <button class="btn themeToggleBtn" style="width: 100%; background: var(--bg); color: var(--text); border: 2px solid var(--border); font-weight: bold;">
       🌙 الوضع الليلي
@@ -30,6 +29,9 @@
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
+<!-- زر القائمة العائم (يظهر في جميع الصفحات) -->
+<button class="floating-menu-btn" onclick="openSidebar()">☰ القائمة</button>
+
 <!-- 1. صفحة الواجهة الرئيسية -->
 <header class="hero" id="heroSection">
   <nav class="topnav">
@@ -37,7 +39,6 @@
       <img src="IMG_20261127_060736_285.jpg" alt="شعار كلية التمريض" class="logo" onerror="this.style.display='none'">
       <img src="IMG_20261127_060745_647.jpg" alt="شعار جامعة الكوفة" class="logo" onerror="this.style.display='none'">
     </div>
-    <button class="menu-toggle" onclick="openSidebar()">☰ القائمة</button>
   </nav>
 
   <div class="hero-content">
@@ -53,7 +54,6 @@
     </div>
     
     <div class="hero-buttons">
-      <!-- هذا الزر ينقل مباشرة لصفحة الفروع -->
       <button class="btn btn-primary btn-lg pulse-btn" onclick="showBranches()">🚀 ابدأ رحلتك الآن</button>
     </div>
   </div>
@@ -61,6 +61,7 @@
 
 <!-- 2. صفحة الفروع المستقلة -->
 <section id="branchesSection" class="branches-section hidden">
+  <button class="back-btn" onclick="goHome()">← رجوع للرئيسية</button>
   <div class="section-title">
     <h2>فروع الكلية</h2>
     <p>اختر الفرع الذي تريد استكشافه</p>
@@ -103,18 +104,19 @@
       <div class="match-col" id="imagesCol"></div>
       <div class="match-col" id="namesCol"></div>
     </div>
+    <button class="btn btn-primary btn-lg mt-20 hidden" id="nextStageBtn" onclick="goToStage2()" style="margin: 30px auto; display: block;">الانتقال للمرحلة التالية →</button>
   </div>
 
   <div id="stage2" class="stage hidden">
     <h3>❓ اختر الإجابة الصحيحة</h3>
     <div id="mcqContainer" class="mcq-container"></div>
-    <button class="btn btn-primary btn-lg mt-20" onclick="submitMCQ()">إرسال الإجابات</button>
+    <button class="btn btn-primary btn-lg mt-20" onclick="goToStage3()" style="margin: 30px auto; display: block;">الانتقال للمرحلة التالية →</button>
   </div>
 
   <div id="stage3" class="stage hidden">
     <h3>✅ صح أم خطأ</h3>
     <div id="tfContainer" class="tf-container"></div>
-    <button class="btn btn-primary btn-lg mt-20" onclick="submitTF()">إرسال الإجابات</button>
+    <button class="btn btn-primary btn-lg mt-20" onclick="submitFinalGame()" style="margin: 30px auto; display: block;">إنهاء وإظهار النتيجة 🏆</button>
   </div>
 
   <div id="stage4" class="stage hidden">
@@ -132,6 +134,7 @@
 
 <!-- 6. صفحة عن اليوم المفتوح -->
 <section id="aboutSection" class="about-section glass-panel hidden">
+  <button class="back-btn" onclick="goHome()" style="position: absolute; top: 20px; right: 20px;">← رجوع</button>
   <h2>ℹ️ عن اليوم المفتوح</h2>
   <p>اليوم المفتوح في كلية التمريض – جامعة الكوفة هو فعالية تعليمية تفاعلية تهدف إلى تعريف الطلبة والزوار بفروع الكلية وتخصصاتها ومهاراتها العملية، من خلال جولات تعليمية وفيديوهات تعريفية وألعاب تفاعلية تختبر المعرفة وتنمي المهارات.</p>
   <button class="btn btn-primary mt-20" onclick="goHome()">العودة للرئيسية</button>
@@ -146,6 +149,9 @@
   <div class="modal-content">
     <button class="modal-close" onclick="closeVideo()">×</button>
     <div class="video-wrap"><iframe id="videoFrame" allowfullscreen allow="autoplay"></iframe></div>
+    <div id="videoNextStepContainer" class="hidden" style="text-align: center; padding: 20px; background: #000;">
+      <button class="btn btn-primary btn-lg" onclick="goToNextFromVideo()">الانتقال للخطوة التالية →</button>
+    </div>
   </div>
 </div>
 

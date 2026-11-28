@@ -3,7 +3,7 @@ const themeBtns = document.querySelectorAll('.themeToggleBtn');
 function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   localStorage.setItem('theme', t);
-  themeBtns.forEach(b => b.textContent = t === 'dark' ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي');
+  themeBtns.forEach(b => b.innerHTML = t === 'dark' ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي');
 }
 setTheme(localStorage.getItem('theme') || 'light');
 themeBtns.forEach(b => b.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
@@ -16,7 +16,7 @@ function toggleSidebar() {
   overlay.classList.toggle('show');
 }
 
-// بناء شبكة الفروع
+// بناء شبكة الفروع (صفحة مستقلة)
 const branchesGrid = document.getElementById('branchesGrid');
 BRANCHES.forEach(b => {
   const card = document.createElement('div');
@@ -32,31 +32,38 @@ BRANCHES.forEach(b => {
   branchesGrid.appendChild(card);
 });
 
-// التنقل
+// التنقل بين الصفحات
 const startSection = document.getElementById('start');
 const branchesSection = document.getElementById('branches');
 const branchDetail = document.getElementById('branchDetail');
 const criticalSection = document.getElementById('criticalSection');
 const gameSection = document.getElementById('gameSection');
+const aboutSection = document.getElementById('about');
 
-function showBranches() {
-  toggleSidebar();
+function hideAllSections() {
   startSection.classList.add('hidden');
+  branchesSection.classList.add('hidden');
   branchDetail.classList.add('hidden');
   criticalSection.classList.add('hidden');
   gameSection.classList.add('hidden');
+  aboutSection.classList.add('hidden');
+}
+
+function showBranches() {
+  toggleSidebar();
+  hideAllSections();
   branchesSection.classList.remove('hidden');
-  branchesSection.scrollIntoView({ behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function goBackToBranches() {
-  branchDetail.classList.add('hidden');
+  hideAllSections();
   branchesSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function backToAdults() {
-  criticalSection.classList.add('hidden');
+  hideAllSections();
   openBranch('adults');
 }
 
@@ -92,8 +99,7 @@ function openBranch(id) {
       </div>`;
   }
 
-  branchesSection.classList.add('hidden');
-  startSection.classList.add('hidden');
+  hideAllSections();
   branchDetail.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -108,7 +114,7 @@ function openCritical() {
       <button class="btn btn-primary btn-lg" onclick="startGame('adults', true)">🎮 ابدأ ساحة الفعاليات</button>
     </div>
   `;
-  branchDetail.classList.add('hidden');
+  hideAllSections();
   criticalSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -144,10 +150,7 @@ function startGame(branchId, isCritical) {
   buildMCQ(data.mcq);
   buildTF(data.tf);
 
-  branchDetail.classList.add('hidden');
-  criticalSection.classList.add('hidden');
-  branchesSection.classList.add('hidden');
-  startSection.classList.add('hidden');
+  hideAllSections();
   gameSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -170,20 +173,22 @@ function buildMatching(pairs) {
   gameState.matchTotal = pairs.length;
   matchRemaining = pairs.length;
 
+  // بعثرة الصور
   shuffle(pairs).forEach((p, i) => {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/70?text=?'"><span>صورة ${i + 1}</span>`;
+    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/80?text=?'"><span>صورة ${i + 1}</span>`;
     el.onclick = () => selectMatch(el, 'img');
     imgCol.appendChild(el);
   });
 
+  // بعثرة الأسماء
   shuffle(pairs).forEach(p => {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.innerHTML = `<span style="font-weight:bold;">${p.name}</span>`;
+    el.innerHTML = `<span style="font-weight:800; font-size:1.2rem;">${p.name}</span>`;
     el.onclick = () => selectMatch(el, 'name');
     nameCol.appendChild(el);
   });
@@ -213,11 +218,11 @@ function selectMatch(el, type) {
           document.getElementById('stage1').classList.add('hidden');
           document.getElementById('stage2').classList.remove('hidden');
           updateSteps(2);
-        }, 600);
+        }, 800);
       }
     } else {
       a.classList.add('wrong'); b.classList.add('wrong');
-      setTimeout(() => { a.classList.remove('wrong', 'selected'); b.classList.remove('wrong', 'selected'); }, 500);
+      setTimeout(() => { a.classList.remove('wrong', 'selected'); b.classList.remove('wrong', 'selected'); }, 600);
       matchSelectedImg = null; matchSelectedName = null;
     }
   }
@@ -265,7 +270,8 @@ function submitMCQ() {
     document.getElementById('stage2').classList.add('hidden');
     document.getElementById('stage3').classList.remove('hidden');
     updateSteps(3);
-  }, 1000);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1200);
 }
 
 function buildTF(tfs) {
@@ -312,7 +318,8 @@ function submitTF() {
     document.getElementById('stage4').classList.remove('hidden');
     updateSteps(4);
     showResults();
-  }, 1000);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1200);
 }
 
 let lastResult = null;
@@ -332,7 +339,6 @@ function showResults() {
 
 function retryGame() { startGame(gameState.branchId, gameState.isCritical); }
 function exitGame() {
-  gameSection.classList.add('hidden');
   if (gameState.isCritical) { openCritical(); }
   else { openBranch(gameState.branchId); }
 }
@@ -343,22 +349,22 @@ function downloadCert() {
   canvas.width = 1200; canvas.height = 850;
   const ctx = canvas.getContext('2d');
   
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, 1200, 850);
-  ctx.strokeStyle = '#0d6efd'; ctx.lineWidth = 15; ctx.strokeRect(30, 30, 1140, 790);
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 1200, 850);
+  ctx.strokeStyle = '#0052cc'; ctx.lineWidth = 20; ctx.strokeRect(40, 40, 1120, 770);
   
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#0d6efd'; ctx.font = 'bold 50px Cairo, Arial'; ctx.fillText('شهادة إنجاز', 600, 150);
-  ctx.fillStyle = '#333'; ctx.font = '30px Cairo, Arial'; ctx.fillText('كلية التمريض – جامعة الكوفة | اليوم المفتوح', 600, 210);
-  ctx.font = '28px Cairo, Arial'; ctx.fillText('تشهد هذه الشهادة بأن الطالب/الطالبة قد أكمل/ت', 600, 300);
+  ctx.fillStyle = '#0052cc'; ctx.font = 'bold 60px Cairo, Arial'; ctx.fillText('شهادة إنجاز', 600, 160);
+  ctx.fillStyle = '#1a202c'; ctx.font = '35px Cairo, Arial'; ctx.fillText('كلية التمريض – جامعة الكوفة | اليوم المفتوح', 600, 230);
+  ctx.font = '30px Cairo, Arial'; ctx.fillText('تشهد هذه الشهادة بأن الطالب/الطالبة قد أكمل/ت', 600, 320);
   
-  ctx.fillStyle = '#00d1b2'; ctx.font = 'bold 40px Cairo, Arial'; ctx.fillText(lastResult.title, 600, 370);
-  ctx.fillStyle = '#333'; ctx.font = '32px Cairo, Arial'; ctx.fillText(`بنتيجة نهائية: ${lastResult.pct}%`, 600, 450);
-  ctx.font = '24px Cairo, Arial'; ctx.fillText(`المطابقة: ${lastResult.match} | الخيارات: ${lastResult.mcq} | صح/خطأ: ${lastResult.tf}`, 600, 510);
-  ctx.fillStyle = '#666'; ctx.font = '22px Cairo, Arial'; ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, 600, 580);
-  ctx.fillStyle = '#0d6efd'; ctx.font = 'bold 26px Cairo, Arial'; ctx.fillText('🎉 مبروك هذا الإنجاز!', 600, 690);
+  ctx.fillStyle = '#00d2ff'; ctx.font = 'bold 45px Cairo, Arial'; ctx.fillText(lastResult.title, 600, 390);
+  ctx.fillStyle = '#1a202c'; ctx.font = '35px Cairo, Arial'; ctx.fillText(`بنتيجة نهائية: ${lastResult.pct}%`, 600, 470);
+  ctx.font = '26px Cairo, Arial'; ctx.fillText(`المطابقة: ${lastResult.match} | الخيارات: ${lastResult.mcq} | صح/خطأ: ${lastResult.tf}`, 600, 530);
+  ctx.fillStyle = '#4a5568'; ctx.font = '24px Cairo, Arial'; ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, 600, 600);
+  ctx.fillStyle = '#0052cc'; ctx.font = 'bold 30px Cairo, Arial'; ctx.fillText('🎉 مبروك هذا الإنجاز!', 600, 700);
 
   const link = document.createElement('a');
   link.download = `شهادة-${lastResult.title}.png`;
   link.href = canvas.toDataURL();
   link.click();
-    }
+}

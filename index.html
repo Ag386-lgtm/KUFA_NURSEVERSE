@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-<!-- روابط PWA لتطبيق الهاتف -->
+<!-- إعدادات تطبيق الهاتف (PWA) -->
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,7 +31,7 @@
   </ul>
   
   <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
-    <!-- زر تثبيت التطبيق سيظهر هنا -->
+    <!-- زر تثبيت التطبيق -->
     <button class="btn btn-primary" id="installBtn" style="width: 100%; display: none; margin-bottom: 10px; background: linear-gradient(135deg, #10b981, #059669);">
       📲 تثبيت التطبيق على الهاتف
     </button>
@@ -43,7 +43,6 @@
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<!-- زر القائمة العائم -->
 <button class="floating-menu-btn" onclick="openSidebar()">☰ القائمة</button>
 
 <!-- 1. صفحة الواجهة الرئيسية -->
@@ -72,9 +71,6 @@
     </div>
   </div>
 </header>
-
-<!-- (باقي الصفحات: الفروع، تفاصيل الفرع، اللعبة، عن اليوم، بصمة العمل تبقى كما هي بدون تغيير) -->
-<!-- ... انسخ باقي الكود من صفحة الفروع حتى الفوتر ... -->
 
 <!-- 2. صفحة الفروع -->
 <section id="branchesSection" class="branches-section hidden">
@@ -208,41 +204,48 @@
 
 <!-- كود تفعيل تطبيق الهاتف (PWA) -->
 <script>
-  // تسجيل ملف الـ Service Worker
+  // 1. تسجيل Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js')
-        .then(registration => {
-          console.log('ServiceWorker registered:', registration);
-        })
-        .catch(error => {
-          console.log('ServiceWorker registration failed:', error);
-        });
+        .then(registration => console.log('SW registered:', registration))
+        .catch(error => console.log('SW registration failed:', error));
     });
   }
 
-  // كود إظهار زر التثبيت
+  // 2. كود إظهار زر التثبيت
   let deferredPrompt;
   const installBtn = document.getElementById('installBtn');
 
+  // الاستماع لحدث إمكانية التثبيت
   window.addEventListener('beforeinstallprompt', (e) => {
-    // منع المتصفح من إظهار رسالة التثبيت التلقائية
-    e.preventDefault();
+    e.preventDefault(); // منع المتصفح من إظهار الرسالة التلقائية
     deferredPrompt = e;
-    // إظهار زر التثبيت المخصص بنا في القائمة الجانبية
-    installBtn.style.display = 'block';
+    
+    // إظهار زر التثبيت في القائمة الجانبية
+    if(installBtn) {
+      installBtn.style.display = 'block';
+      
+      // إضافة حدث عند الضغط على الزر
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt(); // إظهار رسالة التثبيت للمستخدم
+          
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log(`User response to the install prompt: ${outcome}`);
+          
+          deferredPrompt = null; // مسح المتغير
+          installBtn.style.display = 'none'; // إخفاء الزر بعد الاختيار
+        }
+      });
+    }
   });
 
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        installBtn.style.display = 'none'; // إخفاء الزر بعد التثبيت
-      }
-      deferredPrompt = null;
-    }
+  // إخفاء الزر إذا كان التطبيق مثبتاً بالفعل
+  window.addEventListener('appinstalled', () => {
+    if(installBtn) installBtn.style.display = 'none';
+    console.log('PWA was installed');
   });
 </script>
 </body>
-</html>
+  </html>

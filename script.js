@@ -11,15 +11,8 @@ themeBtns.forEach(b => b.onclick = () => setTheme(document.documentElement.getAt
 // القائمة الجانبية
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
-
-function openSidebar() {
-  sidebar.classList.add('open');
-  overlay.classList.add('show');
-}
-function closeSidebar() {
-  sidebar.classList.remove('open');
-  overlay.classList.remove('show');
-}
+function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
 
 // بناء شبكة الفروع
 const branchesGrid = document.getElementById('branchesGrid');
@@ -39,13 +32,14 @@ if(branchesGrid && branchesGrid.children.length === 0) {
   });
 }
 
-// إدارة التنقل بين الصفحات
+// إدارة التنقل
 const heroSection = document.getElementById('heroSection');
 const branchesSection = document.getElementById('branchesSection');
 const branchDetailSection = document.getElementById('branchDetailSection');
 const criticalSection = document.getElementById('criticalSection');
 const gameSection = document.getElementById('gameSection');
 const aboutSection = document.getElementById('aboutSection');
+const fingerprintSection = document.getElementById('fingerprintSection');
 
 function hideAllSections() {
   if(heroSection) heroSection.classList.add('hidden');
@@ -54,32 +48,16 @@ function hideAllSections() {
   if(criticalSection) criticalSection.classList.add('hidden');
   if(gameSection) gameSection.classList.add('hidden');
   if(aboutSection) aboutSection.classList.add('hidden');
+  if(fingerprintSection) fingerprintSection.classList.add('hidden');
 }
 
-function goHome() {
-  closeSidebar();
-  hideAllSections();
-  if(heroSection) heroSection.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function showBranches() {
-  closeSidebar();
-  hideAllSections();
-  if(branchesSection) branchesSection.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function showAbout() {
-  closeSidebar();
-  hideAllSections();
-  if(aboutSection) aboutSection.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+function goHome() { closeSidebar(); hideAllSections(); if(heroSection) heroSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function showBranches() { closeSidebar(); hideAllSections(); if(branchesSection) branchesSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function showAbout() { closeSidebar(); hideAllSections(); if(aboutSection) aboutSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function showFingerprint() { closeSidebar(); hideAllSections(); if(fingerprintSection) fingerprintSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 // فتح الفرع
 let currentBranch = null;
-
 function openBranch(id) {
   currentBranch = BRANCHES.find(b => b.id === id);
   if(!currentBranch) return;
@@ -107,7 +85,7 @@ function openBranch(id) {
   if (currentBranch.id === 'adults' && currentBranch.critical) {
     mods.innerHTML += `
       <div class="module-card critical" onclick="openCritical()">
-        <img src="${currentBranch.btnActivity}" alt="حرجة" onerror="this.style.display='none'">
+        <img src="${currentBranch.critical.activityImage}" alt="حرجة" onerror="this.style.display='none'">
         <div class="mc-body"><h3>04 — قسم الحالات الحرجة</h3><p>تعرّف على رعاية المرضى ذوي الحالات الحرجة.</p></div>
       </div>`;
   }
@@ -122,7 +100,6 @@ function openCritical() {
   if(!currentBranch || !currentBranch.critical) return;
   const c = currentBranch.critical;
   document.getElementById('criticalContent').innerHTML = `
-    <h2>${c.title}</h2>
     <p>${c.text}</p>
     <div class="critical-btn">
       <button class="btn btn-primary btn-lg" onclick="startGame('adults', true)">🎮 ابدأ ساحة الفعاليات</button>
@@ -137,7 +114,6 @@ function openCritical() {
 function openVideo(url, type) {
   document.getElementById('videoFrame').src = url + '?autoplay=1';
   document.getElementById('videoModal').classList.add('show');
-  
   document.getElementById('vBtnIntro').style.display = type === 'intro' ? 'none' : 'inline-flex';
   document.getElementById('vBtnPractical').style.display = type === 'practical' ? 'none' : 'inline-flex';
   document.getElementById('vBtnActivity').style.display = 'inline-flex';
@@ -156,23 +132,12 @@ function navFromVideo(destination) {
 }
 
 // ==========================================
-// منطق اللعبة والتصحيح
+// منطق اللعبة والتصحيح الجذري
 // ==========================================
-let gameState = { 
-  branchId: null, 
-  isCritical: false, 
-  matchScore: 0, 
-  matchTotal: 0, 
-  mcqScore: 0, 
-  mcqTotal: 0, 
-  tfScore: 0, 
-  tfTotal: 0, 
-  userAnswers: {} 
-};
-
+let gameState = { branchId: null, isCritical: false, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, userAnswers: {} };
 let matchSelectedImg = null;
 let matchSelectedName = null;
-let matchPairs = []; // لحفظ الأزواج الصحيحة
+let matchPairs = [];
 
 function startGame(branchId, isCritical) {
   gameState = { branchId, isCritical, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, userAnswers: {} };
@@ -180,7 +145,6 @@ function startGame(branchId, isCritical) {
   const data = isCritical ? branch.critical : branch;
 
   document.getElementById('gameTitle').textContent = `🎮 ${isCritical ? branch.critical.title : branch.title} - ساحة الفعاليات`;
-  
   document.querySelectorAll('.stage').forEach(s => s.classList.add('hidden'));
   document.getElementById('stage1').classList.remove('hidden');
   document.getElementById('nextStageBtn').classList.add('hidden');
@@ -205,17 +169,15 @@ function updateSteps(n) {
 
 function shuffle(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); }
 
-// المرحلة 1: المطابقة
 function buildMatching(pairs) {
   const imgCol = document.getElementById('imagesCol');
   const nameCol = document.getElementById('namesCol');
   imgCol.innerHTML = ''; nameCol.innerHTML = '';
   matchSelectedImg = null; matchSelectedName = null;
-  matchPairs = pairs; // حفظ الأزواج الأصلية
+  matchPairs = pairs; 
   gameState.matchTotal = pairs.length;
-  gameState.matchScore = 0; // تصفير النتيجة
+  gameState.matchScore = 0; 
 
-  // بعثرة الصور
   shuffle(pairs).forEach((p, i) => {
     const el = document.createElement('div');
     el.className = 'match-item';
@@ -225,7 +187,6 @@ function buildMatching(pairs) {
     imgCol.appendChild(el);
   });
 
-  // بعثرة الأسماء
   shuffle(pairs).forEach(p => {
     const el = document.createElement('div');
     el.className = 'match-item';
@@ -250,7 +211,6 @@ function selectMatch(el, type) {
 
   if (matchSelectedImg && matchSelectedName) {
     const a = matchSelectedImg, b = matchSelectedName;
-    
     a.classList.remove('selected'); b.classList.remove('selected');
     a.classList.add('matched'); b.classList.add('matched');
     
@@ -277,7 +237,6 @@ function goToStage2() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// المرحلة 2: MCQ
 function buildMCQ(mcqs) {
   const container = document.getElementById('mcqContainer');
   container.innerHTML = '';
@@ -289,12 +248,12 @@ function buildMCQ(mcqs) {
     m.options.forEach((o, oi) => {
       const opt = document.createElement('div');
       opt.className = 'mcq-opt';
-      opt.dataset.optIndex = oi; // حفظ رقم الخيار
+      opt.dataset.optIndex = oi;
       opt.textContent = `${String.fromCharCode(65 + oi)}) ${o}`;
       opt.onclick = () => {
         card.querySelectorAll('.mcq-opt').forEach(x => x.classList.remove('selected'));
         opt.classList.add('selected');
-        gameState.userAnswers['mcq_' + qi] = oi; // حفظ الإجابة
+        gameState.userAnswers['mcq_' + qi] = oi;
       };
       card.appendChild(opt);
     });
@@ -309,7 +268,6 @@ function goToStage3() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// المرحلة 3: TF
 function buildTF(tfs) {
   const container = document.getElementById('tfContainer');
   container.innerHTML = '';
@@ -326,25 +284,22 @@ function buildTF(tfs) {
       btn.onclick = () => {
         card.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        gameState.userAnswers['tf_' + qi] = btn.dataset.val === 'true'; // حفظ الإجابة
+        gameState.userAnswers['tf_' + qi] = btn.dataset.val === 'true';
       };
     });
     container.appendChild(card);
   });
 }
 
-// التصحيح النهائي الشامل
 function submitFinalGame() {
   const branch = BRANCHES.find(b => b.id === gameState.branchId);
   const data = gameState.isCritical ? branch.critical : branch;
   
-  // 1. تصحيح MCQ
   let mcqScore = 0;
   document.querySelectorAll('.mcq-card').forEach((card, qi) => {
     const correct = data.mcq[qi].correct;
     const opts = card.querySelectorAll('.mcq-opt');
     const userAns = gameState.userAnswers['mcq_' + qi];
-    
     opts.forEach((o, oi) => {
       o.style.pointerEvents = 'none';
       if (oi === correct) o.classList.add('correct');
@@ -354,13 +309,11 @@ function submitFinalGame() {
   });
   gameState.mcqScore = mcqScore;
 
-  // 2. تصحيح TF
   let tfScore = 0;
   document.querySelectorAll('.tf-card').forEach((card, qi) => {
     const correct = data.tf[qi].correct;
     const btns = card.querySelectorAll('.tf-btn');
     const userAns = gameState.userAnswers['tf_' + qi];
-    
     btns.forEach(b => {
       b.style.pointerEvents = 'none';
       const val = b.dataset.val === 'true';
@@ -371,7 +324,6 @@ function submitFinalGame() {
   });
   gameState.tfScore = tfScore;
 
-  // 3. تلوين المطابقة
   document.querySelectorAll('#imagesCol .match-item, #namesCol .match-item').forEach(el => {
     if(el.dataset.wrong === "true") {
       el.style.borderColor = '#ef4444';
@@ -393,9 +345,7 @@ function submitFinalGame() {
 
 let lastResult = null;
 function showResults() {
-  // حساب النسبة المئوية النهائية
   const pct = Math.round((gameState.matchScore / gameState.matchTotal) * 30 + (gameState.mcqScore / gameState.mcqTotal) * 40 + (gameState.tfScore / gameState.tfTotal) * 30);
-  
   document.getElementById('scoreCircle').style.setProperty('--score', pct);
   document.getElementById('finalScore').textContent = pct;
   
@@ -409,10 +359,7 @@ function showResults() {
 }
 
 function retryGame() { startGame(gameState.branchId, gameState.isCritical); }
-function exitGame() {
-  if (gameState.isCritical) { openCritical(); }
-  else { openBranch(gameState.branchId); }
-}
+function exitGame() { if (gameState.isCritical) { openCritical(); } else { openBranch(gameState.branchId); } }
 
 function downloadCert() {
   if (!lastResult) return;
@@ -438,4 +385,4 @@ function downloadCert() {
   link.download = `شهادة-${lastResult.title}.png`;
   link.href = canvas.toDataURL();
   link.click();
-    }
+}

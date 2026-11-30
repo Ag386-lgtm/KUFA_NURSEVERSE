@@ -219,4 +219,4 @@ footer { text-align: center; padding: 40px; background: var(--card); border-top:
   .mc-body h3 { font-size: 1.4rem; }
   .video-nav-buttons { flex-direction: column; }
   .video-nav-buttons .btn { width: 100%; }
-}
+  }

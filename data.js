@@ -245,7 +245,7 @@ const BRANCHES = [
   {
     id: "psychiatric",
     num: "06",
-    title: "فرع الصحة النفسية والعقلية",
+    title: "فرع تمريض الصحة النفسية والعقلية",
     desc: "الصحة النفسية جزء لا يتجزأ من الصحة العامة.",
     img: "file_0000000095b8821092eb68234eebb6b0.png",
     introVideo: "https://www.youtube.com/embed/hoKOJDbIvmk",
@@ -289,7 +289,7 @@ const BRANCHES = [
   {
     id: "community",
     num: "07",
-    title: "فرع صحة المجتمع",
+    title: "فرع تمريض صحة المجتمع",
     desc: "الوقاية وتعزيز الصحة على مستوى المجتمع.",
     img: "file_000000009fd882108d5dd31f6c023db3.png",
     introVideo: "https://www.youtube.com/embed/NUE33nEIWhw",

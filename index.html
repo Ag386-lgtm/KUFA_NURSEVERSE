@@ -19,6 +19,7 @@
     <li><a href="#" onclick="goHome()">🏠 الرئيسية</a></li>
     <li><a href="#" onclick="showBranches()">🏛️ التعرّف على الفروع</a></li>
     <li><a href="#" onclick="showAbout()">ℹ️ عن اليوم المفتوح</a></li>
+    <li><a href="#" onclick="showFingerprint()">✦ بصمة العمل</a></li>
   </ul>
   
   <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
@@ -82,6 +83,10 @@
 <!-- 4. صفحة الحالات الحرجة -->
 <section id="criticalSection" class="critical-section hidden">
   <button class="back-btn" onclick="openBranch('adults')">← رجوع لفرع البالغين</button>
+  <div class="critical-header" style="text-align: center; margin-bottom: 40px;">
+    <img src="file_0000000097d082108e7c42b28983b439.png" alt="الحالات الحرجة" style="max-width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px;">
+    <h2 style="color: #ef4444; font-size: 2.5rem; font-weight: 900;">فرع الحالات الحرجة – Critical Care Nursing</h2>
+  </div>
   <div class="critical-content glass-panel" id="criticalContent"></div>
 </section>
 
@@ -140,11 +145,36 @@
   <button class="btn btn-primary mt-20" onclick="goHome()">العودة للرئيسية</button>
 </section>
 
+<!-- 7. صفحة بصمة العمل -->
+<section id="fingerprintSection" class="about-section glass-panel hidden" style="max-width: 900px; text-align: center;">
+  <button class="back-btn" onclick="goHome()" style="position: absolute; top: 20px; right: 20px;">← رجوع</button>
+  <h2 style="color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 30px;">✦ بصمة العمل</h2>
+  
+  <div style="font-size: 1.2rem; line-height: 2; color: var(--text);">
+    <p style="margin-bottom: 30px;">وراء هذا الموقع فكرة ورؤية مشتركة، اجتمعت لتصنع تجربة تعليمية مختلفة، تجمع المعرفة والإبداع والتصميم، وتعبّر عن شغف طالبات التمريض بتقديم العلم بأسلوب مبتكر.</p>
+
+    <h3 style="color: var(--primary); margin: 20px 0 10px; font-size: 1.5rem;">الفكرة والتخطيط</h3>
+    <p style="margin-bottom: 20px;">زينب قيصر صالح<br>زهراء حاتم عبد الرزاق</p>
+
+    <h3 style="color: var(--primary); margin: 20px 0 10px; font-size: 1.5rem;">التصميم والإنشاء</h3>
+    <p style="margin-bottom: 20px;">زينب قيصر صالح</p>
+
+    <h3 style="color: var(--primary); margin: 20px 0 10px; font-size: 1.5rem;">التصوير والإنتاج البصري</h3>
+    <p style="margin-bottom: 20px;">زهراء حاتم عبد الرزاق</p>
+
+    <h3 style="color: var(--primary); margin: 20px 0 10px; font-size: 1.5rem;">الانتماء الأكاديمي</h3>
+    <p style="margin-bottom: 30px;">طالبات كلية التمريض – جامعة الكوفة</p>
+
+    <p style="font-weight: bold; margin-bottom: 30px;">صُنعت هذه التجربة بشغف العلم، وروح الإبداع، وبصمتين اجتمعتا لتمنحا الفكرة حياة.</p>
+    <p style="color: var(--muted);">© جميع الحقوق محفوظة.</p>
+  </div>
+</section>
+
 <footer>
   <p>© كلية التمريض – جامعة الكوفة | اليوم المفتوح</p>
 </footer>
 
-<!-- نافذة الفيديو مع أزرار التنقل -->
+<!-- نافذة الفيديو -->
 <div class="modal" id="videoModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeVideo()">×</button>

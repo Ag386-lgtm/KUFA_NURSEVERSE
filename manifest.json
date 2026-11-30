@@ -3,6 +3,7 @@
   "short_name": "التمريض",
   "description": "بوابتكم إلى عالم التمريض والعلوم الصحية - اليوم المفتوح",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#00d2ff",

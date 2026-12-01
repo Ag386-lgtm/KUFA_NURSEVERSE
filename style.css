@@ -220,3 +220,10 @@ footer { text-align: center; padding: 40px; background: var(--card); border-top:
   .video-nav-buttons { flex-direction: column; }
   .video-nav-buttons .btn { width: 100%; }
   }
+/* تحديث لتكبير صور التطابق */
+.match-item img { 
+  width: 120px; 
+  height: 120px; 
+  object-fit: cover; 
+  border-radius: 12px; 
+}

@@ -6,10 +6,8 @@ const urlsToCache = [
   './script.js',
   './data.js',
   './manifest.json'
-  // يمكنك إضافة مسارات الصور هنا لاحقاً إذا أردت أن تعمل بدون إنترنت
 ];
 
-// تثبيت التطبيق وحفظ الملفات
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -19,20 +17,18 @@ self.addEventListener('install', event => {
   );
 });
 
-// تشغيل التطبيق وجلب الملفات من الذاكرة
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
       .then(response => {
         if (response) {
-          return response; // إرجاع الملف من الذاكرة
+          return response;
         }
-        return fetch(event.request); // جلب من الإنترنت إذا لم يكن موجوداً
+        return fetch(event.request);
       })
   );
 });
 
-// تحديث الذاكرة عند وجود إصدار جديد
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(

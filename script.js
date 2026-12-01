@@ -32,7 +32,7 @@ if(branchesGrid && branchesGrid.children.length === 0) {
   });
 }
 
-// إدارة التنقل
+// إدارة التنقل بين الصفحات
 const heroSection = document.getElementById('heroSection');
 const branchesSection = document.getElementById('branchesSection');
 const branchDetailSection = document.getElementById('branchDetailSection');
@@ -51,10 +51,33 @@ function hideAllSections() {
   if(fingerprintSection) fingerprintSection.classList.add('hidden');
 }
 
-function goHome() { closeSidebar(); hideAllSections(); if(heroSection) heroSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function showBranches() { closeSidebar(); hideAllSections(); if(branchesSection) branchesSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function showAbout() { closeSidebar(); hideAllSections(); if(aboutSection) aboutSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function showFingerprint() { closeSidebar(); hideAllSections(); if(fingerprintSection) fingerprintSection.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function goHome() { 
+  closeSidebar(); 
+  hideAllSections(); 
+  if(heroSection) heroSection.classList.remove('hidden'); 
+  window.scrollTo({ top: 0, behavior: 'smooth' }); 
+}
+
+function showBranches() { 
+  closeSidebar(); 
+  hideAllSections(); 
+  if(branchesSection) branchesSection.classList.remove('hidden'); 
+  window.scrollTo({ top: 0, behavior: 'smooth' }); 
+}
+
+function showAbout() { 
+  closeSidebar(); 
+  hideAllSections(); 
+  if(aboutSection) aboutSection.classList.remove('hidden'); 
+  window.scrollTo({ top: 0, behavior: 'smooth' }); 
+}
+
+function showFingerprint() { 
+  closeSidebar(); 
+  hideAllSections(); 
+  if(fingerprintSection) fingerprintSection.classList.remove('hidden'); 
+  window.scrollTo({ top: 0, behavior: 'smooth' }); 
+}
 
 // فتح الفرع
 let currentBranch = null;
@@ -132,7 +155,7 @@ function navFromVideo(destination) {
 }
 
 // ==========================================
-// منطق اللعبة والتصحيح الجذري
+// منطق اللعبة والتصحيح
 // ==========================================
 let gameState = { branchId: null, isCritical: false, matchScore: 0, matchTotal: 0, mcqScore: 0, mcqTotal: 0, tfScore: 0, tfTotal: 0, userAnswers: {} };
 let matchSelectedImg = null;
@@ -169,6 +192,7 @@ function updateSteps(n) {
 
 function shuffle(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); }
 
+// المرحلة 1: المطابقة
 function buildMatching(pairs) {
   const imgCol = document.getElementById('imagesCol');
   const nameCol = document.getElementById('namesCol');
@@ -182,7 +206,7 @@ function buildMatching(pairs) {
     const el = document.createElement('div');
     el.className = 'match-item';
     el.dataset.name = p.name;
-    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/90?text=?'"><span>صورة ${i + 1}</span>`;
+    el.innerHTML = `<img src="${p.img}" alt="" onerror="this.src='https://via.placeholder.com/120?text=?'"><span>صورة ${i + 1}</span>`;
     el.onclick = () => selectMatch(el, 'img');
     imgCol.appendChild(el);
   });
@@ -237,6 +261,7 @@ function goToStage2() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// المرحلة 2: MCQ
 function buildMCQ(mcqs) {
   const container = document.getElementById('mcqContainer');
   container.innerHTML = '';
@@ -268,6 +293,7 @@ function goToStage3() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// المرحلة 3: TF
 function buildTF(tfs) {
   const container = document.getElementById('tfContainer');
   container.innerHTML = '';
@@ -291,6 +317,7 @@ function buildTF(tfs) {
   });
 }
 
+// التصحيح النهائي
 function submitFinalGame() {
   const branch = BRANCHES.find(b => b.id === gameState.branchId);
   const data = gameState.isCritical ? branch.critical : branch;
@@ -385,4 +412,4 @@ function downloadCert() {
   link.download = `شهادة-${lastResult.title}.png`;
   link.href = canvas.toDataURL();
   link.click();
-}
+                                        }
